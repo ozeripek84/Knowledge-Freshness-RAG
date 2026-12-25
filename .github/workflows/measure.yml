@@ -80,7 +80,13 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked --extra llm
       - run: curl -fsSL https://ollama.com/install.sh | sh
-      - run: curl -fsS --retry 60 --retry-delay 1 --retry-connrefused http://127.0.0.1:11434/api/version
+      - name: Start Ollama where the installer could not (some runners have no systemd)
+        run: |
+          curl -fsS --retry 5 --retry-delay 1 --retry-connrefused $OLLAMA || nohup ollama serve > ollama.log 2>&1 &
+          sleep 8
+          curl -fsS --retry 60 --retry-delay 1 --retry-connrefused $OLLAMA
+        env:
+          OLLAMA: http://127.0.0.1:11434/api/version
       - run: ollama pull qwen3.5:4b
       - run: uv run fresh ${{ matrix.what == 'days' && 'intent' || format('read --what {0}', matrix.what) }}
       - uses: actions/upload-artifact@v7
