@@ -4,6 +4,14 @@ name: measure
 
 on:
   workflow_dispatch:
+    inputs:
+      search:
+        description: Measure the search on both sets
+        type: boolean
+        default: true
+      model:
+        description: What the language model does, one machine each
+        default: '["plain", "dated", "as_of", "days"]'
 
 permissions:
   contents: read
@@ -27,6 +35,7 @@ jobs:
 
   search:
     needs: law
+    if: inputs.search
     runs-on: ubuntu-latest
     timeout-minutes: 355
     services:
@@ -60,11 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { command: "read --what plain", name: read-plain }
-          - { command: "read --what dated", name: read-dated }
-          - { command: "read --what as_of", name: read-as_of }
-          - { command: "intent", name: intent }
+        what: ${{ fromJSON(inputs.model) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache/restore@v6
@@ -75,9 +80,10 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked --extra llm
       - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: curl -fsS --retry 60 --retry-delay 1 --retry-connrefused http://127.0.0.1:11434/api/version
       - run: ollama pull qwen3.5:4b
-      - run: uv run fresh ${{ matrix.command }}
+      - run: uv run fresh ${{ matrix.what == 'days' && 'intent' || format('read --what {0}', matrix.what) }}
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.name }}
+          name: model-${{ matrix.what }}
           path: evals/results/
