@@ -1,7 +1,8 @@
 """Search every question with every arrangement and note what came first. No language model is involved.
 
-Writes evals/results/search.json (settings, controls, times) and evals/results/rows-<set>.json with one short
-code per question: R right version first, O older version first, N newer version first, X another text first;
+Writes evals/results/search.json (settings, controls, times), the runs of the law set for the dashboard
+(evals/runs/*.json, in the format of rag-evalkit), and evals/results/rows-<set>.json with one short code per
+question: R right version first, O older version first, N newer version first, X another text first;
 then the place of the right version among the passages shown (0 if it is missing); then ! if the system
 declines to answer.
 """
@@ -15,13 +16,15 @@ import time
 from collections.abc import Callable
 from dataclasses import replace
 
-from . import data, intent, links
+from . import data, intent, links, with_langchain
+from .conflict import change
 from .data import Passage, Question
 from .search import ARRANGEMENTS, SHOWN, Encoder, Found, Index
 
 RESULTS = data.ROOT / "evals" / "results"
+RUNS = data.ROOT / "evals" / "runs"
 KINDS = ("current", "dated", "unchanged", "unanswerable")
-WEIGHTS = (0.02, 0.05, 0.1, 0.2, 0.4, 0.8)
+WEIGHTS = (0.05, 0.1, 0.2, 0.4, 0.8, 1.6)  # the best RRF score is 1
 HALF_LIVES = {"law": (90, 365, 1095, 3650), "hoh": (15, 30, 90, 365)}
 ALIKE = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
 
@@ -162,8 +165,12 @@ def one_set(name: str, encoder: Encoder) -> tuple[dict, dict]:
     passages, qs = data.passages(name), data.questions(name)
     judge, day, today = Judge(passages), by_rules(name), data.TODAY[name]
     tune, test = ([q for q in qs if q.part == part] for part in ("tune", "test"))
+    clock = []
     for q in qs:
+        started = time.perf_counter()
         encoder.question(q.text)
+        clock.append(1000 * (time.perf_counter() - started))
+    encoding = round(statistics.median(clock), 1)
 
     index = Index(name, passages, encoder, today)
     setting, grid = tune_recency(index, tune, judge, day)
@@ -179,18 +186,24 @@ def one_set(name: str, encoder: Encoder) -> tuple[dict, dict]:
             clock.append(1000 * (time.perf_counter() - started))
         rows[arrangement] = {q.id: judge.code(found[q.id], q, least) for q in test}
         if name == "law":
-            rows[arrangement + ":shown"] = {q.id: [p.id for p in found[q.id].passages] for q in test}
+            write_run(arrangement, test, found, rows[arrangement], clock, setting)
         ms[arrangement] = {"p50": round(statistics.median(clock), 1), "p95": round(quantile(clock, 0.95), 1)}
         print(name, arrangement, ms[arrangement], flush=True)
 
     # Which part of the loss of as_of comes from misread questions?
     rows["as_of, true day"] = codes(index, "as_of", test, told, setting, judge, least)
+    same_with_langchain = langchain(index, test, day, setting)
     # Does the re-ranker prefer old texts when nothing filters them?
     rows["plain, reranked"] = reranked(index, test, judge, least)
 
     control = Index(name, shuffled_dates(passages), encoder, today)
     for arrangement in ("newest", "recency", "as_of", "as_of_reranked"):
         rows[arrangement + ", dates shuffled"] = codes(control, arrangement, test, day, setting, judge, least)
+
+    # Why not simply delete what was replaced?
+    slim = Index(name, [p for p in passages if p.end == data.FOREVER], encoder, today)
+    rows["plain, old versions deleted"] = codes(slim, "plain", test, day, setting, judge, least)
+    rows["as_of, old versions deleted"] = codes(slim, "as_of", test, day, setting, judge, least)
 
     alike, link_grid = tune_links(passages, tune)
     linked = links.link(passages, {p.id: document(p) for p in passages}, alike)
@@ -231,8 +244,87 @@ def one_set(name: str, encoder: Encoder) -> tuple[dict, dict]:
             for part in ("tune", "test")
         },
         "ms": ms,
+        "embedding_ms": encoding,
+        "index_mb": {"all versions": index.megabytes, "newest only": slim.megabytes},
+        "langchain": same_with_langchain,
+        "change_notes": change_notes(passages, test),
     }
     return facts, rows
+
+
+def langchain(index: Index, qs: list[Question], day: Day, setting: tuple[float, int]) -> dict:
+    """How often does the LangChain version show the same passages in the same order as the plain code?"""
+    built, same = with_langchain.store(index), {}
+    for arrangement in ("plain", "newest", "as_of"):
+        same[arrangement] = 0
+        for q in qs:
+            own = [p.id for p in index.search(arrangement, q.text, day(q), *setting).passages]
+            same[arrangement] += own == with_langchain.search(
+                built, arrangement, q.text, day(q) or index.today
+            )
+    return same | {"of": len(qs)}
+
+
+def change_notes(passages: list[Passage], qs: list[Question]) -> dict:
+    """Is a change between the right version and the one before or after it noticed? And only real changes?"""
+    chains: dict[str, list[Passage]] = {}
+    for p in sorted(passages, key=lambda p: p.start):
+        chains.setdefault(p.chain, []).append(p)
+    count = {"noticed": 0, "missed": 0, "false alarm": 0, "rightly silent": 0}
+    for q in qs:
+        versions = chains.get(q.chain, [])
+        for i, p in enumerate(versions):
+            if not p.valid(q.day):
+                continue
+            for other in versions[max(0, i - 1) : i] + versions[i + 1 : i + 2]:
+                changed = not all(f.casefold() in other.text.casefold() for f in q.facts)
+                noted = change(q.text, p, other) is not None
+                count[
+                    ("noticed" if noted else "missed")
+                    if changed
+                    else ("false alarm" if noted else "rightly silent")
+                ] += 1
+    return count
+
+
+def write_run(
+    arrangement: str,
+    qs: list[Question],
+    found: dict[str, Found],
+    code: dict[str, str],
+    clock: list[float],
+    setting: tuple[float, int],
+) -> None:
+    """The same result for the dashboard and the release gate of rag-evalkit."""
+    settings = {"arrangement": arrangement, "passages": SHOWN}
+    if arrangement == "recency":
+        settings |= {"weight": setting[0], "half_life_days": setting[1]}
+    rows = [
+        {
+            "id": q.id,
+            "slice": q.kind,
+            "answerable": bool(q.chain),
+            "answered": not code[q.id].endswith("!"),
+            **({"correct": code[q.id].startswith("R") and not code[q.id].endswith("!")} if q.chain else {}),
+            **({"evidence": [code[q.id][1] != "0"]} if q.chain else {}),
+            "retrieved": [p.id for p in found[q.id].passages],
+            "ms": round(ms, 1),
+        }
+        for q, ms in zip(qs, clock, strict=True)
+    ]
+    run = {
+        "project": "knowledge-freshness",
+        "name": arrangement,
+        "date": time.strftime("%Y-%m-%d"),
+        "set": "uk-payroll-law",
+        "baseline": arrangement == "plain",
+        "settings": settings,
+        "rows": rows,
+    }
+    head = json.dumps({k: v for k, v in run.items() if k != "rows"}, indent=1)
+    lines = ",\n".join("  " + json.dumps(row) for row in rows)
+    RUNS.mkdir(parents=True, exist_ok=True)
+    (RUNS / f"{arrangement}.json").write_text(f'{head[:-2]},\n "rows": [\n{lines}\n ]\n}}\n')
 
 
 def same_version(q: Question, day: str, passages: list[Passage]) -> bool:

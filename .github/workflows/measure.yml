@@ -1,0 +1,83 @@
+# The numbers in the README: started by hand, on machines that do nothing else.
+# The result files are committed by hand after a look at them.
+name: measure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LAW: law-2026-12-25
+
+jobs:
+  law: # one polite download for all jobs, half an hour the first time
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: .cache/raw/law
+          key: ${{ env.LAW }}
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: uv run fresh data --sets law
+
+  search:
+    needs: law
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.15.5
+        ports: ["6333:6333"]
+    env:
+      QDRANT_URL: http://127.0.0.1:6333
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache/raw/law
+          key: ${{ env.LAW }}
+          fail-on-cache-miss: true
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked
+      - run: lscpu | grep -E "Model name|^CPU\(s\)|Thread"
+      - run: uv run fresh measure
+      - uses: actions/upload-artifact@v7
+        with:
+          name: search
+          path: |
+            evals/results/
+            evals/runs/
+
+  model:
+    needs: law
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { command: "read --what plain", name: read-plain }
+          - { command: "read --what dated", name: read-dated }
+          - { command: "read --what as_of", name: read-as_of }
+          - { command: "intent", name: intent }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache/raw/law
+          key: ${{ env.LAW }}
+          fail-on-cache-miss: true
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked --extra llm
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull qwen3.5:4b
+      - run: uv run fresh ${{ matrix.command }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: evals/results/

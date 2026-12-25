@@ -80,6 +80,14 @@ class Found:
     scores: list[float] = field(default_factory=list)
 
 
+def neutral(name: str) -> bytes:
+    """The order of passages with equal scores, which are common in RRF.
+
+    A Qdrant server shuffles them on every call, so the same question can get another answer. A hash is stable
+    and prefers neither old nor new passages."""
+    return hashlib.sha256(name.encode()).digest()
+
+
 def stamp(day: str) -> str:
     return f"{day}T00:00:00Z"
 
@@ -117,7 +125,9 @@ class Index:
                 self.client.create_payload_index(name, key, models.PayloadSchemaType.DATETIME)
             self.client.create_payload_index(name, "newest", models.PayloadSchemaType.BOOL)
         texts = [f"{p.title}\n{p.text}" for p in passages]
-        dense, sparse = encoder.passages(texts), encoder.sparse.embed(texts)
+        dense, sparse = encoder.passages(texts), list(encoder.sparse.embed(texts))
+        size = dense.nbytes + sum(8 * len(s.indices) for s in sparse) + sum(len(t.encode()) for t in texts)
+        self.megabytes = round(size / 1e6, 2)  # vectors and texts, without the overhead of the database
         points = [
             models.PointStruct(
                 id=i,
@@ -139,7 +149,8 @@ class Index:
             self.client.upsert(name, points[i : i + 512], wait=True)
 
     def query(self, **options) -> list[models.ScoredPoint]:
-        return self.client.query_points(self.name, with_payload=False, **options).points
+        points = self.client.query_points(self.name, with_payload=False, **options).points
+        return sorted(points, key=lambda p: (-p.score, neutral(self.all[p.id].id)))
 
     def hybrid(self, text: str, where: models.Filter | None = None) -> list[models.ScoredPoint]:
         """Vector search and BM25, joined by the ranks of their results (Qdrant's RRF)."""
