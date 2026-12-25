@@ -109,9 +109,17 @@ def numbers(text: str) -> set[str]:
 COUNT = {
     word: str(i)
     for i, word in enumerate(
-        "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split(), 1
+        "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+        "seventeen eighteen nineteen twenty".split(),
+        1,
     )
 }
+
+
+def right(answer: str, facts: tuple[str, ...], said: str = "") -> bool:
+    if said:
+        return bool(re.search(said, answer, re.I | re.S))
+    return all(states(answer, fact) for fact in facts)
 
 
 def states(answer: str, fact: str) -> bool:

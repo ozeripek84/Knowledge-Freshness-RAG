@@ -29,13 +29,19 @@ def words(text: str) -> set[str]:
 
 
 def clauses(text: str) -> list[str]:
-    parts = re.split(r"(?<=[;.])\s+(?=\S)|\s(?=\d{1,2}[A-Z]?\) |[a-z]{1,2}\) )", text)
+    parts = re.split(r"(?<=[;.])\s+(?=\S)|\s(?=\d{1,2}[A-Z]{0,2}\) |[a-z]{1,2}\) )", text)
     return [p.strip() for p in parts if len(p.strip()) > 3]
 
 
-def best(question: set[str], parts: list[str]) -> str:
-    """The clause that shares most words with the question; of two equals the shorter one."""
-    return max(parts, key=lambda p: (len(question & words(p)), -len(p)), default="")
+def with_context(parts: list[str]) -> dict[str, set[str]]:
+    """The words of each clause. An item of a list, "a) £8.00", also gets those that introduce the list."""
+    out, intro = {}, set()
+    for part in parts:
+        if re.match(r"[a-z]{1,2}\) ", part):
+            out[part] = words(part) | intro
+        else:
+            out[part] = intro = words(part)
+    return out
 
 
 def plain(clause: str) -> str:
@@ -43,11 +49,23 @@ def plain(clause: str) -> str:
 
 
 def change(question: str, one: Passage, other: Passage) -> Change | None:
+    """The changed clause that fits the question best, if it fits at least half as well as the best clause."""
     earlier, later = sorted((one, other), key=lambda p: p.start)
-    after = best(words(question), clauses(later.text))
-    # The same clause in the other version: the one with most words in common.
-    before = max(clauses(earlier.text), key=lambda c: likeness(c, after), default="")
-    return Change(earlier, later, before, after) if plain(before) != plain(after) else None
+    wanted = words(question)
+    old, new = with_context(clauses(earlier.text)), with_context(clauses(later.text))
+    fit = {clause: len(wanted & found) for clause, found in [*old.items(), *new.items()]}
+    same = {plain(c) for c in old} & {plain(c) for c in new}
+    changed = [c for c in [*new, *old] if plain(c) not in same]
+    chosen = max(changed, key=fit.get, default=None)
+    if chosen is None or not fit[chosen] or fit[chosen] < max(fit.values()) / 2:
+        return None
+    if chosen in new:
+        return Change(earlier, later, closest(chosen, old), chosen)
+    return Change(earlier, later, chosen, closest(chosen, new))
+
+
+def closest(clause: str, others: dict[str, set[str]]) -> str:
+    return max(others, key=lambda c: likeness(c, clause), default="")
 
 
 def likeness(a: str, b: str) -> float:

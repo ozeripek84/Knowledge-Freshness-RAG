@@ -9,7 +9,7 @@ as_of_reranked   as_of, and a cross-encoder sorts the first candidates again
 
 import hashlib
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import numpy as np
 from fastembed import SparseTextEmbedding, TextEmbedding
@@ -75,9 +75,7 @@ class Encoder:
 @dataclass
 class Found:
     passages: list[Passage]
-    similarity: float = 0.0  # cosine of the best passage: how well does anything fit?
     gap: Passage | None = None  # the text that fits best, if no version of it was valid on the day
-    scores: list[float] = field(default_factory=list)
 
 
 def neutral(name: str) -> bytes:
@@ -187,13 +185,10 @@ class Index:
             limit=DEPTH,
         )
 
-    def nearest(self, text: str, where: models.Filter | None = None) -> models.ScoredPoint | None:
+    def nearest(self, text: str) -> models.ScoredPoint:
         dense, _ = self.encoder.question(text)
         exact = models.SearchParams(exact=True)
-        return next(
-            iter(self.query(query=dense, using="dense", query_filter=where, limit=1, search_params=exact)),
-            None,
-        )
+        return self.query(query=dense, using="dense", limit=1, search_params=exact)[0]
 
     def rerank(self, text: str, points: list[models.ScoredPoint]) -> list[int]:
         if self.reranker is None:
@@ -219,8 +214,7 @@ class Index:
         rows = [p.id for p in points]
         if arrangement == "as_of_reranked":
             rows = self.rerank(text, points)
-        best = self.nearest(text, where)
-        found = Found([self.all[i] for i in rows[:SHOWN]], best.score if best else 0.0)
+        found = Found([self.all[i] for i in rows[:SHOWN]])
         if arrangement.startswith("as_of"):
             closest = self.all[self.nearest(text).id]
             if not any(p.valid(day or self.today) for p in self.chains[closest.chain]):

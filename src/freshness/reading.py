@@ -48,10 +48,7 @@ def answers(what: str, runs: int) -> None:
             if seed == 1:
                 clock.append(time.perf_counter() - started)
             letter = judge.letter(reply.source, q) if reply.source else "-"
-            if q.kind == "unanswerable":
-                right = letter == "-"
-            else:
-                right = all(answer.states(reply.text, fact) for fact in q.facts)
+            right = answer.right(reply.text, q.facts, q.said) if q.chain else letter == "-"
             out[seed][q.id] = [f"{letter}{int(right)}", reply.text[:300]]
         print(
             what,

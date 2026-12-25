@@ -44,11 +44,12 @@ class Passage:
 class Question:
     id: str
     part: str  # tune or test
-    kind: str  # current, dated, unchanged or unanswerable
+    kind: str  # current, dated, unchanged, not_in_force or unanswerable
     text: str
     day: str  # the day that the question is about
     chain: str = ""  # where the answer is; empty if there is none
-    facts: tuple[str, ...] = ()  # what a right answer must contain
+    facts: tuple[str, ...] = ()  # words of the right version that the other versions do not have
+    said: str = ""  # for answers without a number: a pattern that a right answer fits
 
 
 @cache

@@ -4,7 +4,7 @@ Writes evals/results/search.json (settings, controls, times), the runs of the la
 (evals/runs/*.json, in the format of rag-evalkit), and evals/results/rows-<set>.json with one short code per
 question: R right version first, O older version first, N newer version first, X another text first;
 then the place of the right version among the passages shown (0 if it is missing); then ! if the system
-declines to answer.
+says that the rule was not in force on that day.
 """
 
 import json
@@ -23,8 +23,8 @@ from .search import ARRANGEMENTS, SHOWN, Encoder, Found, Index
 
 RESULTS = data.ROOT / "evals" / "results"
 RUNS = data.ROOT / "evals" / "runs"
-KINDS = ("current", "dated", "unchanged", "unanswerable")
-WEIGHTS = (0.05, 0.1, 0.2, 0.4, 0.8, 1.6)  # the best RRF score is 1
+KINDS = ("current", "dated", "unchanged", "not_in_force", "unanswerable")
+WEIGHTS = (0, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6)  # the best RRF score is 1
 HALF_LIVES = {"law": (90, 365, 1095, 3650), "hoh": (15, 30, 90, 365)}
 ALIKE = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
 
@@ -46,11 +46,10 @@ class Judge:
             return "R"
         return "O" if p.start <= q.day else "N"
 
-    def code(self, found: Found, q: Question, least: float) -> str:
+    def code(self, found: Found, q: Question) -> str:
         letters = [self.letter(p, q) for p in found.passages]
         place = letters.index("R") + 1 if "R" in letters else 0
-        declined = found.similarity < least or found.gap is not None or not letters
-        return f"{letters[0] if letters else 'X'}{place}{'!' if declined else ''}"
+        return f"{letters[0] if letters else 'X'}{place}{'!' if found.gap or not letters else ''}"
 
 
 def by_rules(name: str) -> Day:
@@ -74,7 +73,7 @@ def right_first(found: dict[str, Found], qs: list[Question], judge: Judge) -> fl
     for kind in KINDS[:3]:
         of_kind = [q for q in qs if q.kind == kind]
         if of_kind:
-            shares.append(statistics.mean(judge.code(found[q.id], q, 0)[0] == "R" for q in of_kind))
+            shares.append(statistics.mean(judge.code(found[q.id], q)[0] == "R" for q in of_kind))
     return statistics.mean(shares)
 
 
@@ -87,9 +86,7 @@ def tune_recency(index: Index, qs: list[Question], judge: Judge, day: Day) -> tu
                 "all": round(right_first(found, qs, judge), 4),
                 **{
                     kind: round(
-                        statistics.mean(
-                            judge.code(found[q.id], q, 0)[0] == "R" for q in qs if q.kind == kind
-                        ),
+                        statistics.mean(judge.code(found[q.id], q)[0] == "R" for q in qs if q.kind == kind),
                         4,
                     )
                     for kind in KINDS[:3]
@@ -101,17 +98,26 @@ def tune_recency(index: Index, qs: list[Question], judge: Judge, day: Day) -> tu
     return (float(weight), int(half_life)), grid
 
 
-def tune_least(found: dict[str, Found], qs: list[Question]) -> float:
-    """The similarity below which the system declines: best mean of both kinds of right decision."""
-    has = [found[q.id].similarity for q in qs if q.kind != "unanswerable"]
-    lacks = [found[q.id].similarity for q in qs if q.kind == "unanswerable"]
+def threshold(index: Index, tune: list[Question], test: list[Question]) -> dict | None:
+    """Could a system tell from a low similarity that there is no answer? Chosen on the tuning questions."""
+
+    def scores(qs: list[Question], answered: bool) -> list[float]:
+        return [index.nearest(q.text).score for q in qs if (q.kind != "unanswerable") is answered]
+
+    has, lacks = scores(tune, True), scores(tune, False)
     if not lacks:
-        return 0.0
+        return None
 
     def quality(least: float) -> float:
         return statistics.mean(s >= least for s in has) + statistics.mean(s < least for s in lacks)
 
-    return round(max(sorted({*has, *lacks}), key=quality), 4)
+    least = max(sorted({*has, *lacks}), key=quality)
+    has, lacks = scores(test, True), scores(test, False)
+    return {
+        "least": round(least, 4),
+        "declined without an answer": [sum(s < least for s in lacks), len(lacks)],
+        "declined with an answer": [sum(s < least for s in has), len(has)],
+    }
 
 
 def shuffled_dates(passages: list[Passage]) -> list[Passage]:
@@ -174,7 +180,6 @@ def one_set(name: str, encoder: Encoder) -> tuple[dict, dict]:
 
     index = Index(name, passages, encoder, today)
     setting, grid = tune_recency(index, tune, judge, day)
-    least = tune_least(run(index, "plain", tune, day, setting), tune)
     rows, ms = {}, {}
     for arrangement in ARRANGEMENTS:
         for q in test[:5]:
@@ -184,32 +189,32 @@ def one_set(name: str, encoder: Encoder) -> tuple[dict, dict]:
             started = time.perf_counter()
             found[q.id] = index.search(arrangement, q.text, day(q), *setting)
             clock.append(1000 * (time.perf_counter() - started))
-        rows[arrangement] = {q.id: judge.code(found[q.id], q, least) for q in test}
+        rows[arrangement] = {q.id: judge.code(found[q.id], q) for q in test}
         if name == "law":
             write_run(arrangement, test, found, rows[arrangement], clock, setting)
         ms[arrangement] = {"p50": round(statistics.median(clock), 1), "p95": round(quantile(clock, 0.95), 1)}
         print(name, arrangement, ms[arrangement], flush=True)
 
     # Which part of the loss of as_of comes from misread questions?
-    rows["as_of, true day"] = codes(index, "as_of", test, told, setting, judge, least)
+    rows["as_of, true day"] = codes(index, "as_of", test, told, setting, judge)
     same_with_langchain = langchain(index, test, day, setting)
     # Does the re-ranker prefer old texts when nothing filters them?
-    rows["plain, reranked"] = reranked(index, test, judge, least)
+    rows["plain, reranked"] = reranked(index, test, judge)
 
     control = Index(name, shuffled_dates(passages), encoder, today)
     for arrangement in ("newest", "recency", "as_of", "as_of_reranked"):
-        rows[arrangement + ", dates shuffled"] = codes(control, arrangement, test, day, setting, judge, least)
+        rows[arrangement + ", dates shuffled"] = codes(control, arrangement, test, day, setting, judge)
 
     # Why not simply delete what was replaced?
     slim = Index(name, [p for p in passages if p.end == data.FOREVER], encoder, today)
-    rows["plain, old versions deleted"] = codes(slim, "plain", test, day, setting, judge, least)
-    rows["as_of, old versions deleted"] = codes(slim, "as_of", test, day, setting, judge, least)
+    rows["plain, old versions deleted"] = codes(slim, "plain", test, day, setting, judge)
+    rows["as_of, old versions deleted"] = codes(slim, "as_of", test, day, setting, judge)
 
     alike, link_grid = tune_links(passages, tune)
     linked = links.link(passages, {p.id: document(p) for p in passages}, alike)
     guessed = Index(name, linked, encoder, today)
     for arrangement in ("newest", "as_of"):
-        rows[arrangement + ", links found"] = codes(guessed, arrangement, test, day, setting, judge, least)
+        rows[arrangement + ", links found"] = codes(guessed, arrangement, test, day, setting, judge)
 
     chains = [len([p for p in c if p]) for c in index.chains.values()]
     facts = {
@@ -223,7 +228,7 @@ def one_set(name: str, encoder: Encoder) -> tuple[dict, dict]:
             for kind in KINDS
         },
         "recency": {"weight": setting[0], "half_life_days": setting[1], "grid": grid},
-        "least_similarity": least,
+        "similarity_threshold": threshold(index, tune, test),
         "links": {
             "alike": alike,
             "grid": link_grid,
@@ -299,7 +304,7 @@ def write_run(
     settings = {"arrangement": arrangement, "passages": SHOWN}
     if arrangement == "recency":
         settings |= {"weight": setting[0], "half_life_days": setting[1]}
-    rows = [
+    rows = [  # without the questions on other topics: the search alone cannot refuse them
         {
             "id": q.id,
             "slice": q.kind,
@@ -311,6 +316,7 @@ def write_run(
             "ms": round(ms, 1),
         }
         for q, ms in zip(qs, clock, strict=True)
+        if q.kind != "unanswerable"
     ]
     run = {
         "project": "knowledge-freshness",
@@ -333,19 +339,16 @@ def same_version(q: Question, day: str, passages: list[Passage]) -> bool:
     return bool(chain) and [p.valid(day) for p in chain] == [p.valid(q.day) for p in chain]
 
 
-def codes(
-    index: Index, arrangement: str, qs: list[Question], day: Day, setting: tuple, judge: Judge, least: float
-) -> dict:
+def codes(index: Index, arrangement: str, qs: list[Question], day: Day, setting: tuple, judge: Judge) -> dict:
     found = run(index, arrangement, qs, day, setting)
-    return {q.id: judge.code(found[q.id], q, least) for q in qs}
+    return {q.id: judge.code(found[q.id], q) for q in qs}
 
 
-def reranked(index: Index, qs: list[Question], judge: Judge, least: float) -> dict:
+def reranked(index: Index, qs: list[Question], judge: Judge) -> dict:
     out = {}
     for q in qs:
         ids = index.rerank(q.text, index.hybrid(q.text))[:SHOWN]
-        best = index.nearest(q.text)
-        out[q.id] = judge.code(Found([index.all[i] for i in ids], best.score), q, least)
+        out[q.id] = judge.code(Found([index.all[i] for i in ids]), q)
     return out
 
 

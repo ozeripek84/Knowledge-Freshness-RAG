@@ -127,8 +127,9 @@ def test_the_judge_tells_right_older_newer_and_other():
     # An older version that says the same is not a mistake.
     assert judge.letter(by_id["wage@2020-04-01"], question(facts=("hourly wage",))) == "R"
     shown = [by_id["tax@2015-01-01"], by_id["wage@2025-04-01"]]
-    assert judge.code(search.Found(shown, 0.9), question(), 0.5) == "X2"
-    assert judge.code(search.Found(shown, 0.4), question(), 0.5) == "X2!"
+    assert judge.code(search.Found(shown), question()) == "X2"
+    assert judge.code(search.Found(shown, gap=by_id["form@2012-01-01"]), question()) == "X2!"
+    assert judge.code(search.Found([]), question()) == "X0!"
 
 
 def test_shuffled_dates_stay_inside_a_chain():

@@ -28,6 +28,7 @@ Repository = "https://github.com/ozeripek84/Knowledge-Freshness-RAG"
 
 [dependency-groups]
 dev = [
+    "matplotlib>=3.11",
     "pytest>=9",
     "rag-evalkit",
     "ruff>=0.17",
