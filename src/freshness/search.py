@@ -9,6 +9,7 @@ as_of_reranked   as_of, and a cross-encoder sorts the first candidates again
 
 import hashlib
 import os
+import time
 from dataclasses import dataclass
 
 import numpy as np
@@ -52,15 +53,14 @@ class Encoder:
         self.asked: dict[str, tuple[list[float], models.SparseVector]] = {}
 
     def passages(self, texts: list[str]) -> np.ndarray:
-        digest = hashlib.sha256("\0".join(texts).encode()).hexdigest()[:16]
-        file = CACHE / "vectors" / f"bge-{digest}.npy"
+        """Kept on disk under their texts, whatever the order, so a shuffled index needs no new vectors."""
+        each = sorted(set(texts), key=lambda t: (len(t), t))  # similar lengths together, less padding
+        file = CACHE / "vectors" / f"bge-{hashlib.sha256(chr(0).join(each).encode()).hexdigest()[:16]}.npy"
         if not file.exists():
-            order = sorted(range(len(texts)), key=lambda i: len(texts[i]))  # similar lengths, less padding
-            vectors = np.empty((len(texts), 384), dtype=np.float32)
-            vectors[order] = np.array(list(self.dense.embed([texts[i] for i in order], batch_size=32)))
             file.parent.mkdir(parents=True, exist_ok=True)
-            np.save(file, vectors)
-        return np.load(file)
+            np.save(file, np.array(list(self.dense.embed(each, batch_size=32)), dtype=np.float32))
+        place = {text: i for i, text in enumerate(each)}
+        return np.load(file)[[place[t] for t in texts]]
 
     def question(self, text: str) -> tuple[list[float], models.SparseVector]:
         if text not in self.asked:
@@ -145,6 +145,8 @@ class Index:
         ]
         for i in range(0, len(points), 512):
             self.client.upsert(name, points[i : i + 512], wait=True)
+        while self.client.get_collection(name).status != models.CollectionStatus.GREEN:
+            time.sleep(0.2)  # a server still rearranges the points, and with them the order of equal scores
 
     def query(self, **options) -> list[models.ScoredPoint]:
         points = self.client.query_points(self.name, with_payload=False, **options).points

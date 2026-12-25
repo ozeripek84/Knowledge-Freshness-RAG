@@ -26,6 +26,7 @@ RUNS = data.ROOT / "evals" / "runs"
 KINDS = ("current", "dated", "unchanged", "not_in_force", "unanswerable")
 WEIGHTS = (0, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6)  # the best RRF score is 1
 HALF_LIVES = {"law": (90, 365, 1095, 3650), "hoh": (15, 30, 90, 365)}
+BUILDS = 5
 ALIKE = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
 
 Day = Callable[[Question], str | None]
@@ -118,6 +119,25 @@ def threshold(index: Index, tune: list[Question], test: list[Question]) -> dict 
         "declined without an answer": [sum(s < least for s in lacks), len(lacks)],
         "declined with an answer": [sum(s < least for s in has), len(has)],
     }
+
+
+def rebuilt(
+    name: str, passages: list[Passage], encoder: Encoder, qs: list[Question], day: Day, setting
+) -> dict:
+    """The same search over the same passages, stored in another order each time.
+
+    Two versions often have equal BM25 scores. Then the inner order of the database decides which one counts
+    as the better one. Returns how many questions got the right version first, one number per build."""
+    judge, draw, hits = Judge(passages), random.Random(15), {}
+    for _ in range(BUILDS):
+        index = Index(name, draw.sample(passages, len(passages)), encoder, data.TODAY[name])
+        for arrangement in ARRANGEMENTS[:4]:
+            found = codes(index, arrangement, qs, day, setting, judge)
+            for kind in KINDS[:3]:
+                if of_kind := [q for q in qs if q.kind == kind]:
+                    right = sum(found[q.id][0] == "R" for q in of_kind)
+                    hits.setdefault(arrangement, {}).setdefault(kind, []).append(right)
+    return hits
 
 
 def shuffled_dates(passages: list[Passage]) -> list[Passage]:
@@ -253,6 +273,7 @@ def one_set(name: str, encoder: Encoder) -> tuple[dict, dict]:
         "index_mb": {"all versions": index.megabytes, "newest only": slim.megabytes},
         "langchain": same_with_langchain,
         "change_notes": change_notes(passages, test),
+        "rebuilt": rebuilt(name, passages, encoder, test, day, setting),
     }
     return facts, rows
 
