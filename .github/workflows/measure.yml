@@ -64,6 +64,7 @@ jobs:
 
   model:
     needs: law
+    if: inputs.model != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
