@@ -23,3 +23,20 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - name: The tables of the README match the stored results
+        run: uv run fresh check
+      - name: "Release gate: the version of the day must stay better than plain search"
+        uses: ozeripek84/Evaluation-Dashboard-RAG@76f6a22934ea0b5772eb49ab0e44f1f05ab6594a
+        with:
+          run: evals/runs/as_of.json
+          baseline: evals/runs/plain.json
+          min: accuracy=0.6 hit_rate=0.85 refusal_accuracy=1
+      - name: "The gate can fail: keeping only the newest version is worse"
+        id: worse
+        continue-on-error: true
+        uses: ozeripek84/Evaluation-Dashboard-RAG@76f6a22934ea0b5772eb49ab0e44f1f05ab6594a
+        with:
+          run: evals/runs/newest.json
+          baseline: evals/runs/as_of.json
+      - if: steps.worse.outcome != 'failure'
+        run: echo "the gate let a worse run pass" && exit 1

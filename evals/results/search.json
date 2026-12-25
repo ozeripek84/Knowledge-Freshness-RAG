@@ -1,0 +1,774 @@
+{
+ "machine": "Linux x86_64, 4 cores",
+ "qdrant": "server",
+ "sets": {
+  "law": {
+   "passages": 633,
+   "texts": 271,
+   "texts_with_versions": 81,
+   "replaced": 364,
+   "questions": {
+    "tune/current": 10,
+    "tune/dated": 10,
+    "tune/unchanged": 10,
+    "tune/not_in_force": 2,
+    "tune/unanswerable": 6,
+    "test/current": 37,
+    "test/dated": 45,
+    "test/unchanged": 41,
+    "test/not_in_force": 12,
+    "test/unanswerable": 17
+   },
+   "recency": {
+    "weight": 0.8,
+    "half_life_days": 365,
+    "grid": {
+     "0/90": {
+      "all": 0.3667,
+      "current": 0.1,
+      "dated": 0.2,
+      "unchanged": 0.8
+     },
+     "0/365": {
+      "all": 0.3667,
+      "current": 0.1,
+      "dated": 0.2,
+      "unchanged": 0.8
+     },
+     "0/1095": {
+      "all": 0.3667,
+      "current": 0.1,
+      "dated": 0.2,
+      "unchanged": 0.8
+     },
+     "0/3650": {
+      "all": 0.3667,
+      "current": 0.1,
+      "dated": 0.2,
+      "unchanged": 0.8
+     },
+     "0.05/90": {
+      "all": 0.3667,
+      "current": 0.1,
+      "dated": 0.2,
+      "unchanged": 0.8
+     },
+     "0.05/365": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.05/1095": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.05/3650": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.1/90": {
+      "all": 0.3667,
+      "current": 0.1,
+      "dated": 0.2,
+      "unchanged": 0.8
+     },
+     "0.1/365": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.1/1095": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.1/3650": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.2/90": {
+      "all": 0.3667,
+      "current": 0.1,
+      "dated": 0.2,
+      "unchanged": 0.8
+     },
+     "0.2/365": {
+      "all": 0.3667,
+      "current": 0.2,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.2/1095": {
+      "all": 0.4,
+      "current": 0.3,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.2/3650": {
+      "all": 0.4,
+      "current": 0.3,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.4/90": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.4/365": {
+      "all": 0.4,
+      "current": 0.3,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.4/1095": {
+      "all": 0.4,
+      "current": 0.3,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.4/3650": {
+      "all": 0.4,
+      "current": 0.3,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.8/90": {
+      "all": 0.3333,
+      "current": 0.1,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "0.8/365": {
+      "all": 0.5,
+      "current": 0.7,
+      "dated": 0,
+      "unchanged": 0.8
+     },
+     "0.8/1095": {
+      "all": 0.4667,
+      "current": 0.6,
+      "dated": 0,
+      "unchanged": 0.8
+     },
+     "0.8/3650": {
+      "all": 0.4,
+      "current": 0.3,
+      "dated": 0.1,
+      "unchanged": 0.8
+     },
+     "1.6/90": {
+      "all": 0.3,
+      "current": 0.2,
+      "dated": 0.1,
+      "unchanged": 0.6
+     },
+     "1.6/365": {
+      "all": 0.3333,
+      "current": 0.9,
+      "dated": 0,
+      "unchanged": 0.1
+     },
+     "1.6/1095": {
+      "all": 0.3333,
+      "current": 0.9,
+      "dated": 0,
+      "unchanged": 0.1
+     },
+     "1.6/3650": {
+      "all": 0.1667,
+      "current": 0.5,
+      "dated": 0,
+      "unchanged": 0
+     }
+    }
+   },
+   "similarity_threshold": {
+    "least": 0.7022,
+    "declined without an answer": [
+     17,
+     17
+    ],
+    "declined with an answer": [
+     26,
+     135
+    ]
+   },
+   "links": {
+    "alike": 0.7,
+    "grid": {
+     "0.3": {
+      "found": 78,
+      "true": 78,
+      "right": 63,
+      "f1": 0.8077
+     },
+     "0.4": {
+      "found": 75,
+      "true": 78,
+      "right": 63,
+      "f1": 0.8235
+     },
+     "0.5": {
+      "found": 75,
+      "true": 78,
+      "right": 63,
+      "f1": 0.8235
+     },
+     "0.6": {
+      "found": 75,
+      "true": 78,
+      "right": 63,
+      "f1": 0.8235
+     },
+     "0.7": {
+      "found": 74,
+      "true": 78,
+      "right": 63,
+      "f1": 0.8289
+     },
+     "0.8": {
+      "found": 74,
+      "true": 78,
+      "right": 63,
+      "f1": 0.8289
+     }
+    },
+    "all": {
+     "found": 327,
+     "true": 362,
+     "right": 282,
+     "f1": 0.8186
+    }
+   },
+   "intent": {
+    "tune": {
+     "current": [
+      10,
+      10
+     ],
+     "dated": [
+      10,
+      10
+     ],
+     "unchanged": [
+      10,
+      10
+     ],
+     "not_in_force": [
+      2,
+      2
+     ],
+     "unanswerable": [
+      6,
+      6
+     ]
+    },
+    "test": {
+     "current": [
+      36,
+      37
+     ],
+     "dated": [
+      41,
+      45
+     ],
+     "unchanged": [
+      41,
+      41
+     ],
+     "not_in_force": [
+      12,
+      12
+     ],
+     "unanswerable": [
+      17,
+      17
+     ]
+    }
+   },
+   "ms": {
+    "plain": {
+     "p50": 2.5,
+     "p95": 2.5
+    },
+    "newest": {
+     "p50": 2.5,
+     "p95": 2.6
+    },
+    "recency": {
+     "p50": 2.8,
+     "p95": 3.4
+    },
+    "as_of": {
+     "p50": 4.2,
+     "p95": 4.3
+    },
+    "as_of_reranked": {
+     "p50": 822.4,
+     "p95": 1012.7
+    }
+   },
+   "embedding_ms": 4.9,
+   "index_mb": {
+    "all versions": 2.29,
+    "newest only": 0.93
+   },
+   "langchain": {
+    "plain": 152,
+    "newest": 152,
+    "as_of": 152,
+    "of": 152
+   },
+   "change_notes": {
+    "noticed": 93,
+    "missed": 12,
+    "false alarm": 19,
+    "rightly silent": 7
+   },
+   "rebuilt": {
+    "plain": {
+     "current": [
+      12,
+      11,
+      13,
+      11,
+      11
+     ],
+     "dated": [
+      10,
+      12,
+      10,
+      10,
+      11
+     ],
+     "unchanged": [
+      24,
+      24,
+      24,
+      25,
+      24
+     ]
+    },
+    "newest": {
+     "current": [
+      28,
+      28,
+      28,
+      28,
+      28
+     ],
+     "dated": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "unchanged": [
+      24,
+      24,
+      24,
+      24,
+      24
+     ]
+    },
+    "recency": {
+     "current": [
+      24,
+      26,
+      27,
+      23,
+      25
+     ],
+     "dated": [
+      5,
+      7,
+      6,
+      6,
+      6
+     ],
+     "unchanged": [
+      22,
+      22,
+      22,
+      22,
+      22
+     ]
+    },
+    "as_of": {
+     "current": [
+      27,
+      27,
+      27,
+      27,
+      27
+     ],
+     "dated": [
+      30,
+      30,
+      30,
+      30,
+      30
+     ],
+     "unchanged": [
+      24,
+      24,
+      24,
+      24,
+      24
+     ]
+    }
+   }
+  },
+  "hoh": {
+   "passages": 15401,
+   "texts": 7512,
+   "texts_with_versions": 7512,
+   "replaced": 7889,
+   "questions": {
+    "tune/current": 500,
+    "tune/dated": 500,
+    "tune/unchanged": 0,
+    "tune/not_in_force": 0,
+    "tune/unanswerable": 0,
+    "test/current": 1000,
+    "test/dated": 1000,
+    "test/unchanged": 0,
+    "test/not_in_force": 0,
+    "test/unanswerable": 0
+   },
+   "recency": {
+    "weight": 0.1,
+    "half_life_days": 30,
+    "grid": {
+     "0/15": {
+      "all": 0.456,
+      "current": 0.448,
+      "dated": 0.464
+     },
+     "0/30": {
+      "all": 0.456,
+      "current": 0.448,
+      "dated": 0.464
+     },
+     "0/90": {
+      "all": 0.456,
+      "current": 0.448,
+      "dated": 0.464
+     },
+     "0/365": {
+      "all": 0.456,
+      "current": 0.448,
+      "dated": 0.464
+     },
+     "0.05/15": {
+      "all": 0.47,
+      "current": 0.672,
+      "dated": 0.268
+     },
+     "0.05/30": {
+      "all": 0.47,
+      "current": 0.672,
+      "dated": 0.268
+     },
+     "0.05/90": {
+      "all": 0.47,
+      "current": 0.672,
+      "dated": 0.268
+     },
+     "0.05/365": {
+      "all": 0.47,
+      "current": 0.672,
+      "dated": 0.268
+     },
+     "0.1/15": {
+      "all": 0.47,
+      "current": 0.672,
+      "dated": 0.268
+     },
+     "0.1/30": {
+      "all": 0.471,
+      "current": 0.674,
+      "dated": 0.268
+     },
+     "0.1/90": {
+      "all": 0.471,
+      "current": 0.674,
+      "dated": 0.268
+     },
+     "0.1/365": {
+      "all": 0.47,
+      "current": 0.672,
+      "dated": 0.268
+     },
+     "0.2/15": {
+      "all": 0.471,
+      "current": 0.674,
+      "dated": 0.268
+     },
+     "0.2/30": {
+      "all": 0.47,
+      "current": 0.674,
+      "dated": 0.266
+     },
+     "0.2/90": {
+      "all": 0.471,
+      "current": 0.674,
+      "dated": 0.268
+     },
+     "0.2/365": {
+      "all": 0.471,
+      "current": 0.674,
+      "dated": 0.268
+     },
+     "0.4/15": {
+      "all": 0.47,
+      "current": 0.674,
+      "dated": 0.266
+     },
+     "0.4/30": {
+      "all": 0.471,
+      "current": 0.676,
+      "dated": 0.266
+     },
+     "0.4/90": {
+      "all": 0.471,
+      "current": 0.676,
+      "dated": 0.266
+     },
+     "0.4/365": {
+      "all": 0.471,
+      "current": 0.674,
+      "dated": 0.268
+     },
+     "0.8/15": {
+      "all": 0.471,
+      "current": 0.676,
+      "dated": 0.266
+     },
+     "0.8/30": {
+      "all": 0.469,
+      "current": 0.678,
+      "dated": 0.26
+     },
+     "0.8/90": {
+      "all": 0.469,
+      "current": 0.676,
+      "dated": 0.262
+     },
+     "0.8/365": {
+      "all": 0.471,
+      "current": 0.674,
+      "dated": 0.268
+     },
+     "1.6/15": {
+      "all": 0.47,
+      "current": 0.682,
+      "dated": 0.258
+     },
+     "1.6/30": {
+      "all": 0.376,
+      "current": 0.57,
+      "dated": 0.182
+     },
+     "1.6/90": {
+      "all": 0.346,
+      "current": 0.516,
+      "dated": 0.176
+     },
+     "1.6/365": {
+      "all": 0.47,
+      "current": 0.678,
+      "dated": 0.262
+     }
+    }
+   },
+   "similarity_threshold": null,
+   "links": {
+    "alike": 0.3,
+    "grid": {
+     "0.3": {
+      "found": 507,
+      "true": 515,
+      "right": 502,
+      "f1": 0.9824
+     },
+     "0.4": {
+      "found": 491,
+      "true": 515,
+      "right": 487,
+      "f1": 0.9682
+     },
+     "0.5": {
+      "found": 475,
+      "true": 515,
+      "right": 471,
+      "f1": 0.9515
+     },
+     "0.6": {
+      "found": 447,
+      "true": 515,
+      "right": 443,
+      "f1": 0.921
+     },
+     "0.7": {
+      "found": 394,
+      "true": 515,
+      "right": 390,
+      "f1": 0.8581
+     },
+     "0.8": {
+      "found": 298,
+      "true": 515,
+      "right": 295,
+      "f1": 0.7257
+     }
+    },
+    "all": {
+     "found": 7826,
+     "true": 7889,
+     "right": 7684,
+     "f1": 0.9779
+    }
+   },
+   "intent": {
+    "tune": {
+     "current": [
+      493,
+      500
+     ],
+     "dated": [
+      494,
+      500
+     ]
+    },
+    "test": {
+     "current": [
+      994,
+      1000
+     ],
+     "dated": [
+      980,
+      1000
+     ]
+    }
+   },
+   "ms": {
+    "plain": {
+     "p50": 3.6,
+     "p95": 7.1
+    },
+    "newest": {
+     "p50": 3.4,
+     "p95": 6.3
+    },
+    "recency": {
+     "p50": 4.0,
+     "p95": 4.7
+    },
+    "as_of": {
+     "p50": 6.3,
+     "p95": 11.3
+    },
+    "as_of_reranked": {
+     "p50": 121.9,
+     "p95": 168.8
+    }
+   },
+   "embedding_ms": 5.8,
+   "index_mb": {
+    "all versions": 27.69,
+    "newest only": 13.51
+   },
+   "langchain": {
+    "plain": 2000,
+    "newest": 2000,
+    "as_of": 2000,
+    "of": 2000
+   },
+   "change_notes": {
+    "noticed": 1925,
+    "missed": 58,
+    "false alarm": 33,
+    "rightly silent": 2
+   },
+   "rebuilt": {
+    "plain": {
+     "current": [
+      454,
+      454,
+      451,
+      445,
+      454
+     ],
+     "dated": [
+      440,
+      443,
+      437,
+      463,
+      459
+     ]
+    },
+    "newest": {
+     "current": [
+      954,
+      951,
+      951,
+      952,
+      954
+     ],
+     "dated": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "recency": {
+     "current": [
+      652,
+      652,
+      649,
+      657,
+      660
+     ],
+     "dated": [
+      259,
+      274,
+      258,
+      265,
+      257
+     ]
+    },
+    "as_of": {
+     "current": [
+      948,
+      945,
+      945,
+      946,
+      948
+     ],
+     "dated": [
+      935,
+      937,
+      935,
+      935,
+      935
+     ]
+    }
+   }
+  }
+ }
+}

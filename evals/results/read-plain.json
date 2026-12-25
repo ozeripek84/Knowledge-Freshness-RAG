@@ -1,0 +1,1836 @@
+{
+ "model": "qwen3.5:4b",
+ "median_s": 58.2,
+ "runs": [
+  {
+   "law039": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law040": [
+    "O0",
+    "£6.70"
+   ],
+   "law041": [
+    "O0",
+    "£12.21"
+   ],
+   "law042": [
+    "O0",
+    "£4.81"
+   ],
+   "law043": [
+    "X0",
+    "£5.13 per hour."
+   ],
+   "law044": [
+    "-0",
+    "The documents do not answer the question because they contain conflicting rates for different years and no date is provided to determine which regulation applies."
+   ],
+   "law045": [
+    "R1",
+    "The weekly rate of payment of statutory paternity pay shall be the smaller of £194.32 or 90 per cent. of the normal weekly earnings."
+   ],
+   "law046": [
+    "R1",
+    "£194.32"
+   ],
+   "law047": [
+    "O0",
+    "£151.20"
+   ],
+   "law048": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law049": [
+    "O0",
+    "£120"
+   ],
+   "law050": [
+    "X0",
+    "From so much of the earnings paid in the tax week, in respect of the employment in question, as exceeds the current secondary threshold (or the prescribed equivalent)."
+   ],
+   "law051": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law052": [
+    "O0",
+    "£96.35"
+   ],
+   "law053": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law054": [
+    "O0",
+    "The secondary percentage is 13.8 per cent."
+   ],
+   "law055": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law056": [
+    "R1",
+    "the main Class 4 percentage is 6%"
+   ],
+   "law057": [
+    "O0",
+    "£2.75 a week"
+   ],
+   "law058": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law059": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law060": [
+    "O0",
+    "£571"
+   ],
+   "law061": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law062": [
+    "O1",
+    "within such further period as the tribunal considers reasonable in a case where it is satisfied that it was not reasonably practicable for the complaint to be presented before the end of that period of three or, as the case may be, six months."
+   ],
+   "law063": [
+    "R1",
+    "not later than the beginning of the employment"
+   ],
+   "law064": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law065": [
+    "R1",
+    "after the date of the child's 18th birthday."
+   ],
+   "law066": [
+    "R1",
+    "No, protection does not begin unless the employer is informed of the pregnancy before the end of the protected period."
+   ],
+   "law067": [
+    "R1",
+    "No, an employer need not record each worker's daily working hours if they can demonstrate compliance without doing so."
+   ],
+   "law068": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law069": [
+    "O0",
+    "10% of the amount specified in subsection (3)(a) (repealed)"
+   ],
+   "law070": [
+    "O0",
+    "45p for the first 10,000 miles"
+   ],
+   "law071": [
+    "R1",
+    "3% of the amount of the jobholder's qualifying earnings in the relevant pay reference period."
+   ],
+   "law072": [
+    "O0",
+    "more than £5,824 and not more than £42,385"
+   ],
+   "law073": [
+    "R1",
+    "Not more than £15 million"
+   ],
+   "law074": [
+    "O0",
+    "Not more than £632,000"
+   ],
+   "law075": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law076": [
+    "R1",
+    "£184.90"
+   ],
+   "law077": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law078": [
+    "N0",
+    "£9.50."
+   ],
+   "law079": [
+    "N0",
+    "£11.44."
+   ],
+   "law080": [
+    "X0",
+    "£12.71"
+   ],
+   "law081": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law082": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law083": [
+    "R1",
+    "£6.70"
+   ],
+   "law084": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law085": [
+    "O0",
+    "£151.97"
+   ],
+   "law086": [
+    "N0",
+    "£184.03"
+   ],
+   "law087": [
+    "N0",
+    "£151.97"
+   ],
+   "law088": [
+    "N0",
+    "£151.97"
+   ],
+   "law089": [
+    "N0",
+    "£120"
+   ],
+   "law090": [
+    "R1",
+    "£162"
+   ],
+   "law091": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law092": [
+    "R0",
+    "£96"
+   ],
+   "law093": [
+    "O0",
+    "£88.45"
+   ],
+   "law094": [
+    "N0",
+    "£95.85"
+   ],
+   "law095": [
+    "R1",
+    "13.8 per cent"
+   ],
+   "law096": [
+    "N0",
+    "the main primary percentage is 10%"
+   ],
+   "law097": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law098": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law099": [
+    "O0",
+    "£78,962"
+   ],
+   "law100": [
+    "N0",
+    "£115,115"
+   ],
+   "law101": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law102": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law103": [
+    "O0",
+    "£464"
+   ],
+   "law104": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law105": [
+    "N0",
+    "before the end of the period of six months beginning with the date on which it is alleged that the exercise of the right should have been permitted"
+   ],
+   "law106": [
+    "N0",
+    "The statement must be given not later than the beginning of the employment."
+   ],
+   "law107": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law108": [
+    "R1",
+    "not less than a year"
+   ],
+   "law109": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law110": [
+    "X0",
+    "The personal allowance specified in section 35(1) for the tax year to which the reduction relates."
+   ],
+   "law111": [
+    "O0",
+    "£8,355"
+   ],
+   "law112": [
+    "N0",
+    "55p"
+   ],
+   "law113": [
+    "O0",
+    "£115.95"
+   ],
+   "law114": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law115": [
+    "X0",
+    "£967"
+   ],
+   "law116": [
+    "N0",
+    "Not more than £15 million"
+   ],
+   "law117": [
+    "R1",
+    "Not more than £6.5 million"
+   ],
+   "law118": [
+    "R1",
+    "Not more than £632,000"
+   ],
+   "law119": [
+    "N0",
+    "a person had to register if the value of his taxable supplies in the period of one year then ending has exceeded £90,000."
+   ],
+   "law120": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law121": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law122": [
+    "R1",
+    "48 hours"
+   ],
+   "law123": [
+    "X0",
+    "a worker is entitled to an uninterrupted rest period of not less than 24 hours in each seven-day period during which he works for his employer."
+   ],
+   "law124": [
+    "R0",
+    "not less than 11 consecutive hours"
+   ],
+   "law125": [
+    "R1",
+    "more than six hours"
+   ],
+   "law126": [
+    "R1",
+    "not less than 20 minutes"
+   ],
+   "law127": [
+    "R1",
+    "four weeks' annual leave in each leave year."
+   ],
+   "law128": [
+    "X0",
+    "four weeks' annual leave"
+   ],
+   "law129": [
+    "R1",
+    "eight hours for each 24 hours."
+   ],
+   "law130": [
+    "R0",
+    "not less than seven days' notice"
+   ],
+   "law131": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law132": [
+    "X0",
+    "The documents do not answer the question."
+   ],
+   "law133": [
+    "R1",
+    "an employee may carry out up to 10 days' work for her employer during her statutory maternity leave period without bringing her maternity leave to an end."
+   ],
+   "law134": [
+    "R1",
+    "An employee is entitled to eighteen weeks' leave in respect of any individual child."
+   ],
+   "law135": [
+    "R1",
+    "the day which follows the first day after the beginning of the fourth week before the expected week of childbirth"
+   ],
+   "law136": [
+    "R1",
+    "not less than 8 weeks' notice of the date on which she intends to return."
+   ],
+   "law137": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law138": [
+    "R1",
+    "An employee does not have any right to a redundancy payment unless he has been continuously employed for a period of not less than two years ending with the relevant date."
+   ],
+   "law139": [
+    "R1",
+    "one and a half weeks' pay"
+   ],
+   "law140": [
+    "R1",
+    "not less than one week's notice."
+   ],
+   "law141": [
+    "X0",
+    "not less than seven days' notice"
+   ],
+   "law142": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law143": [
+    "R1",
+    "When there is a diminution in the requirements of the employer's business for work of the kind which the employee is employed to do or any other occurrence affecting the normal working of the employer's business in relation to work of the kind which the employee is employed to do."
+   ],
+   "law144": [
+    "R1",
+    "no account shall be taken under that subsection of any year of employment earlier than those twenty years."
+   ],
+   "law145": [
+    "R0",
+    "An aggregate amount of statutory sick pay in respect of any one period of entitlement which exceeds his maximum entitlement."
+   ],
+   "law146": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law147": [
+    "R0",
+    "6"
+   ],
+   "law148": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law149": [
+    "R1",
+    "The hours when a worker is travelling for the purposes of time work are treated as hours of time work unless the travelling is between the worker's home and a place of work."
+   ],
+   "law150": [
+    "R1",
+    "A person who undertakes a higher education course or further education course, and before the course ends is required, as part of that course, to attend a period of work experience not exceeding one year, does not qualify for the national minimum wage as respects work done for the employer as part o"
+   ],
+   "law151": [
+    "R1",
+    "Work does not include any work done by a worker in relation to an employer's family business if the worker is a member of the employer's family, resides in the family home of the employer, and participates in the running of the family business."
+   ],
+   "law152": [
+    "R1",
+    "under 19 years of age."
+   ],
+   "law153": [
+    "R1",
+    "two weeks."
+   ],
+   "law154": [
+    "X1",
+    "Aged at least 22."
+   ],
+   "law155": [
+    "R1",
+    "earnings of more than £10,000"
+   ],
+   "law156": [
+    "R1",
+    "20 per cent."
+   ],
+   "law157": [
+    "R1",
+    "No liability to income tax arises in respect of the payment."
+   ],
+   "law158": [
+    "R1",
+    "The £30,000 threshold."
+   ],
+   "law159": [
+    "R0",
+    "the available exempt amount"
+   ],
+   "law160": [
+    "R1",
+    "rounded up to the next whole number of pence"
+   ],
+   "law161": [
+    "R1",
+    "be in writing; state whether the employee has previously made any such application to the employer and, if so, when; and be dated."
+   ],
+   "law162": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law163": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law164": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law165": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law166": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law167": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law168": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law169": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law170": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law171": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law172": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law173": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law174": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law175": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law176": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law177": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law178": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law179": [
+    "X0",
+    "£156.66"
+   ],
+   "law180": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law181": [
+    "X0",
+    "on the last day of each pay period at the rate of 12.07% of the number of hours that they have worked during that pay period."
+   ],
+   "law182": [
+    "X0",
+    "£50"
+   ],
+   "law183": [
+    "X0",
+    "for six years from the date on which they were made."
+   ],
+   "law184": [
+    "X0",
+    "two weeks"
+   ],
+   "law185": [
+    "X0",
+    "a worker is a part-year worker, in relation to a leave year, if, under the terms of their contract, they are required to work only part of that year and there are periods within that year (during the term of the contract) of at least a week which they are not required to work and for which they are "
+   ],
+   "law186": [
+    "X0",
+    "an employee who has been continuously employed for a period of at least 26 weeks is entitled to make a flexible working application."
+   ],
+   "law187": [
+    "X0",
+    "These Regulations apply in respect of children who die on or after 6th April 2020."
+   ],
+   "law188": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law189": [
+    "X0",
+    "The notice must be given before the end of the period of 28 days beginning with the first day of the period in respect of which payment of statutory parental bereavement pay is to be made."
+   ],
+   "law190": [
+    "-1",
+    "The documents do not answer the question."
+   ]
+  },
+  {
+   "law039": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law040": [
+    "O0",
+    "£6.70"
+   ],
+   "law041": [
+    "R1",
+    "The single hourly rate of the national minimum wage for the purposes of section 1(3) of the Act (“the national living wage rate”) is £12.71."
+   ],
+   "law042": [
+    "O0",
+    "£4.81"
+   ],
+   "law043": [
+    "X0",
+    "£5.30"
+   ],
+   "law044": [
+    "O0",
+    "£4.81"
+   ],
+   "law045": [
+    "R1",
+    "£194.32"
+   ],
+   "law046": [
+    "O0",
+    "He can expect £145.18."
+   ],
+   "law047": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law048": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law049": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law050": [
+    "X0",
+    "the amount of that contribution shall be the secondary percentage of so much of the earnings paid in the tax week, in respect of the employment in question, as exceeds the current secondary threshold (or the prescribed equivalent)."
+   ],
+   "law051": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law052": [
+    "O0",
+    "£96.35"
+   ],
+   "law053": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law054": [
+    "O0",
+    "The secondary percentage is 13.8 per cent."
+   ],
+   "law055": [
+    "O0",
+    "The main primary percentage is 12 per cent."
+   ],
+   "law056": [
+    "O0",
+    "the main Class 4 percentage is 9 per cent"
+   ],
+   "law057": [
+    "O0",
+    "£2.75 a week"
+   ],
+   "law058": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law059": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law060": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law061": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law062": [
+    "O1",
+    "Within such further period as the tribunal considers reasonable in a case where it is satisfied that it was not reasonably practicable for the complaint to be presented before the end of that period of three or, as the case may be, six months."
+   ],
+   "law063": [
+    "O0",
+    "not later than two months after the beginning of the employment."
+   ],
+   "law064": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law065": [
+    "R1",
+    "After the date of the child's 18th birthday."
+   ],
+   "law066": [
+    "R0",
+    "The protection begins when the employer is informed of the pregnancy."
+   ],
+   "law067": [
+    "R1",
+    "An employer need not record each worker's daily working hours in order to comply with paragraph (1) if the employer is able to demonstrate compliance without doing so."
+   ],
+   "law068": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law069": [
+    "O0",
+    "10% of the amount specified in subsection (3)(a) (repealed)."
+   ],
+   "law070": [
+    "O0",
+    "45p"
+   ],
+   "law071": [
+    "R1",
+    "equal to or more than 3% of the amount of the jobholder's qualifying earnings in the relevant pay reference period."
+   ],
+   "law072": [
+    "O0",
+    "more than £5,824 and not more than £42,385."
+   ],
+   "law073": [
+    "R1",
+    "Not more than £15 million"
+   ],
+   "law074": [
+    "R1",
+    "Not more than £1 million"
+   ],
+   "law075": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law076": [
+    "R1",
+    "£184.90"
+   ],
+   "law077": [
+    "N0",
+    "£10.42"
+   ],
+   "law078": [
+    "R1",
+    "£7.20."
+   ],
+   "law079": [
+    "N0",
+    "£11.44"
+   ],
+   "law080": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law081": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law082": [
+    "O0",
+    "£5.90"
+   ],
+   "law083": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law084": [
+    "N0",
+    "The weekly rate of payment of statutory paternity pay shall be the smaller of £151.20 or 90 per cent. of the normal weekly earnings."
+   ],
+   "law085": [
+    "O0",
+    "£148.68"
+   ],
+   "law086": [
+    "N0",
+    "£172.48"
+   ],
+   "law087": [
+    "N0",
+    "£184.03"
+   ],
+   "law088": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law089": [
+    "R1",
+    "£118"
+   ],
+   "law090": [
+    "R1",
+    "the secondary threshold (for secondary Class 1 contributions) shall be £162"
+   ],
+   "law091": [
+    "N0",
+    "£242"
+   ],
+   "law092": [
+    "R0",
+    "The documents do not answer the question."
+   ],
+   "law093": [
+    "O0",
+    "Statutory sick pay shall be payable by an employer at the weekly rate of £88.45."
+   ],
+   "law094": [
+    "R1",
+    "£88.45"
+   ],
+   "law095": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law096": [
+    "R1",
+    "12 per cent"
+   ],
+   "law097": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law098": [
+    "R1",
+    "the main Class 4 percentage is 9 per cent"
+   ],
+   "law099": [
+    "O0",
+    "£88,519"
+   ],
+   "law100": [
+    "O0",
+    "£78,335"
+   ],
+   "law101": [
+    "N0",
+    "£571"
+   ],
+   "law102": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law103": [
+    "O0",
+    "£464"
+   ],
+   "law104": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law105": [
+    "R1",
+    "before the end of the period of three months (or, in a case to which regulation 38(2) applies, six months)}"
+   ],
+   "law106": [
+    "N0",
+    "The statement must be given not later than the beginning of the employment."
+   ],
+   "law107": [
+    "R1",
+    "at least 26 weeks"
+   ],
+   "law108": [
+    "R1",
+    "not less than a year"
+   ],
+   "law109": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law110": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law111": [
+    "O0",
+    "£8,355"
+   ],
+   "law112": [
+    "N0",
+    "55p for the first 10,000 miles"
+   ],
+   "law113": [
+    "O0",
+    "£115.95"
+   ],
+   "law114": [
+    "R1",
+    "For the first three qualifying days."
+   ],
+   "law115": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law116": [
+    "R1",
+    "Not more than £10.2 million"
+   ],
+   "law117": [
+    "-0",
+    "the documents do not answer the question."
+   ],
+   "law118": [
+    "N0",
+    "Not more than £1 million"
+   ],
+   "law119": [
+    "R1",
+    "£85,000"
+   ],
+   "law120": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law121": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law122": [
+    "R1",
+    "48 hours"
+   ],
+   "law123": [
+    "X0",
+    "A worker is entitled to an uninterrupted rest period of not less than 24 hours in each seven-day period during which he works for his employer."
+   ],
+   "law124": [
+    "R0",
+    "The minimum rest period to which a worker is entitled under paragraph (1) or (2)"
+   ],
+   "law125": [
+    "R1",
+    "Where a worker's daily working time is more than six hours."
+   ],
+   "law126": [
+    "R1",
+    "an uninterrupted period of not less than 20 minutes"
+   ],
+   "law127": [
+    "R1",
+    "four weeks' annual leave"
+   ],
+   "law128": [
+    "X0",
+    "4 weeks"
+   ],
+   "law129": [
+    "R0",
+    "an average of eight hours"
+   ],
+   "law130": [
+    "R1",
+    "three months"
+   ],
+   "law131": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law132": [
+    "X0",
+    "It commences on the day which follows the first day after the beginning of the fourth week before the expected week of childbirth on which she is absent from work wholly or partly because of pregnancy."
+   ],
+   "law133": [
+    "R1",
+    "up to 10 days"
+   ],
+   "law134": [
+    "R1",
+    "An employee is entitled to eighteen weeks' leave in respect of any individual child."
+   ],
+   "law135": [
+    "X1",
+    "an employee's ordinary maternity leave period commences with the day which follows the first day after the beginning of the fourth week before the expected week of childbirth on which she is absent from work wholly or partly because of pregnancy"
+   ],
+   "law136": [
+    "R1",
+    "not less than 8 weeks' notice of the date on which she intends to return"
+   ],
+   "law137": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law138": [
+    "R1",
+    "An employee does not have any right to a redundancy payment unless he has been continuously employed for a period of not less than two years ending with the relevant date."
+   ],
+   "law139": [
+    "R1",
+    "one and a half weeks' pay"
+   ],
+   "law140": [
+    "R1",
+    "The notice required to be given by an employer to terminate the contract of employment of a person who has been continuously employed for one month or more is not less than one week's notice for each year of continuous employment if his period of continuous employment is two years or more but less t"
+   ],
+   "law141": [
+    "X0",
+    "An agreement for the purposes of regulation 4— a) may either relate to a specified period or apply indefinitely; and b) subject to any provision in the agreement for a different period of notice, shall be terminable by the worker by giving not less than seven days' notice to his employer in writing."
+   ],
+   "law142": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law143": [
+    "R1",
+    "When there is a diminution in the requirements of the employer's business for work of the kind which the employee is employed to do, or any other occurrence affecting the normal working of the employer's business in relation to work of the kind which the employee is employed to do."
+   ],
+   "law144": [
+    "R1",
+    "no account shall be taken under that subsection of any year of employment earlier than those twenty years."
+   ],
+   "law145": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law146": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law147": [
+    "R0",
+    "6"
+   ],
+   "law148": [
+    "R1",
+    "Time work includes hours when a worker is available, and required to be available, at or near a place of work for the purposes of working unless the worker is at home."
+   ],
+   "law149": [
+    "R1",
+    "Yes, because hours when a worker is travelling for the purpose of carrying out assignments to be carried out at different places are treated as hours of time work."
+   ],
+   "law150": [
+    "R1",
+    "A person who undertakes a higher education course or further education course, and before the course ends is required, as part of that course, to attend a period of work experience not exceeding one year, does not qualify for the national minimum wage as respects work done for the employer as part o"
+   ],
+   "law151": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law152": [
+    "R1",
+    "under 19 years of age"
+   ],
+   "law153": [
+    "R1",
+    "two weeks"
+   ],
+   "law154": [
+    "X1",
+    "22"
+   ],
+   "law155": [
+    "R1",
+    "more than £10,000"
+   ],
+   "law156": [
+    "R1",
+    "VAT shall be charged at the rate of 20 per cent."
+   ],
+   "law157": [
+    "R1",
+    "No liability to income tax arises in respect of the payment."
+   ],
+   "law158": [
+    "R1",
+    "£30,000"
+   ],
+   "law159": [
+    "R0",
+    "The documents do not answer the question."
+   ],
+   "law160": [
+    "R1",
+    "the payment shall be rounded up to the next whole number of pence."
+   ],
+   "law161": [
+    "R1",
+    "A flexible working application must— a) be in writing; b) state whether the employee has previously made any such application to the employer and, if so, when; and c) be dated."
+   ],
+   "law162": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law163": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law164": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law165": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law166": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law167": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law168": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law169": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law170": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law171": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law172": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law173": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law174": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law175": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law176": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law177": [
+    "X0",
+    "dividend nil rate, dividend ordinary rate, dividend upper rate and dividend additional rate"
+   ],
+   "law178": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law179": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law180": [
+    "X0",
+    "The Working Time Regulations 1998, regulation 16A applies to rolled-up holiday pay for irregular hours workers and part-year workers."
+   ],
+   "law181": [
+    "X0",
+    "on the last day of each pay period at the rate of 12.07% of the number of hours that they have worked during that pay period."
+   ],
+   "law182": [
+    "X0",
+    "£50"
+   ],
+   "law183": [
+    "X0",
+    "six years from the date on which they were made."
+   ],
+   "law184": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law185": [
+    "X0",
+    "a worker is a part-year worker, in relation to a leave year, if, under the terms of their contract, they are required to work only part of that year and there are periods within that year (during the term of the contract) of at least a week which they are not required to work and for which they are "
+   ],
+   "law186": [
+    "X0",
+    "At least 26 weeks."
+   ],
+   "law187": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law188": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law189": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law190": [
+    "X0",
+    "the worker is entitled to carry forward any annual leave to which the worker is entitled under regulation 15B which is untaken in that leave year or has been taken but not paid in accordance with regulation 16."
+   ]
+  },
+  {
+   "law039": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law040": [
+    "X0",
+    "£6.70"
+   ],
+   "law041": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law042": [
+    "O0",
+    "£4.81"
+   ],
+   "law043": [
+    "X0",
+    "£5.30"
+   ],
+   "law044": [
+    "O0",
+    "£7.55"
+   ],
+   "law045": [
+    "R1",
+    "The weekly rate of payment of statutory paternity pay shall be the smaller of £194.32 or 90 per cent. of the normal weekly earnings."
+   ],
+   "law046": [
+    "R1",
+    "£194.32"
+   ],
+   "law047": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law048": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law049": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law050": [
+    "X0",
+    "From the amount of earnings paid in the tax week that exceeds the current secondary threshold."
+   ],
+   "law051": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law052": [
+    "O0",
+    "£96.35"
+   ],
+   "law053": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law054": [
+    "O0",
+    "13.8 per cent"
+   ],
+   "law055": [
+    "O0",
+    "the main primary percentage is 12 per cent"
+   ],
+   "law056": [
+    "O0",
+    "the main Class 4 percentage is 9 per cent"
+   ],
+   "law057": [
+    "O0",
+    "£2.75 a week"
+   ],
+   "law058": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law059": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law060": [
+    "O0",
+    "£571"
+   ],
+   "law061": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law062": [
+    "O1",
+    "within such further period as the tribunal considers reasonable in a case where it is satisfied that it was not reasonably practicable for the complaint to be presented before the end of that period of three or, as the case may be, six months."
+   ],
+   "law063": [
+    "R1",
+    "not later than the beginning of the employment."
+   ],
+   "law064": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law065": [
+    "R1",
+    "An employee may not exercise any entitlement to parental leave in respect of a child after the date of the child's 18th birthday."
+   ],
+   "law066": [
+    "R1",
+    "The protected period of pregnancy begins when the employer is informed of the pregnancy."
+   ],
+   "law067": [
+    "R1",
+    "An employer need not record each worker's daily working hours in order to comply with paragraph (1) if the employer is able to demonstrate compliance without doing so."
+   ],
+   "law068": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law069": [
+    "O0",
+    "10% of the amount specified in subsection (3)(a) (repealed)."
+   ],
+   "law070": [
+    "O0",
+    "45p"
+   ],
+   "law071": [
+    "R1",
+    "equal to or more than 3% of the amount of the jobholder's qualifying earnings in the relevant pay reference period"
+   ],
+   "law072": [
+    "O0",
+    "more than £5,824 and not more than £42,385."
+   ],
+   "law073": [
+    "R1",
+    "Not more than £15 million"
+   ],
+   "law074": [
+    "O0",
+    "Not more than £632,000"
+   ],
+   "law075": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law076": [
+    "R1",
+    "£184.90"
+   ],
+   "law077": [
+    "N0",
+    "£9.70"
+   ],
+   "law078": [
+    "R1",
+    "£7.20"
+   ],
+   "law079": [
+    "N0",
+    "£11.44"
+   ],
+   "law080": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law081": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law082": [
+    "O0",
+    "£5.90"
+   ],
+   "law083": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law084": [
+    "N0",
+    "£151.20"
+   ],
+   "law085": [
+    "O0",
+    "£148.68."
+   ],
+   "law086": [
+    "N0",
+    "£172.48"
+   ],
+   "law087": [
+    "N0",
+    "£184.03"
+   ],
+   "law088": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law089": [
+    "R1",
+    "£118"
+   ],
+   "law090": [
+    "R1",
+    "£162"
+   ],
+   "law091": [
+    "N0",
+    "£242"
+   ],
+   "law092": [
+    "R1",
+    "£242"
+   ],
+   "law093": [
+    "O0",
+    "£88.45"
+   ],
+   "law094": [
+    "R1",
+    "£88.45"
+   ],
+   "law095": [
+    "R1",
+    "The relevant percentage is 13.8 per cent."
+   ],
+   "law096": [
+    "X0",
+    "The documents do not answer the question."
+   ],
+   "law097": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law098": [
+    "R1",
+    "the main Class 4 percentage is 9 per cent"
+   ],
+   "law099": [
+    "O0",
+    "£88,519"
+   ],
+   "law100": [
+    "O0",
+    "£78,335"
+   ],
+   "law101": [
+    "N0",
+    "£571"
+   ],
+   "law102": [
+    "X0",
+    "one and a half weeks' pay for a year of employment in which the employee was not below the age of forty-one"
+   ],
+   "law103": [
+    "O0",
+    "£464 in respect of any one week"
+   ],
+   "law104": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law105": [
+    "R1",
+    "before the end of the period of three months"
+   ],
+   "law106": [
+    "N0",
+    "not later than the beginning of the employment."
+   ],
+   "law107": [
+    "R1",
+    "at least 26 weeks"
+   ],
+   "law108": [
+    "R1",
+    "not less than a year"
+   ],
+   "law109": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law110": [
+    "X0",
+    "£1,060"
+   ],
+   "law111": [
+    "O0",
+    "The tax reduction was calculated as 10% of £8,355."
+   ],
+   "law112": [
+    "N0",
+    "55p for the first 10,000 miles"
+   ],
+   "law113": [
+    "O0",
+    "£115.95"
+   ],
+   "law114": [
+    "R1",
+    "three"
+   ],
+   "law115": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law116": [
+    "R1",
+    "Not more than £10.2 million"
+   ],
+   "law117": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law118": [
+    "R1",
+    "Not more than £632,000"
+   ],
+   "law119": [
+    "N0",
+    "£90,000"
+   ],
+   "law120": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law121": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law122": [
+    "R1",
+    "an average of 48 hours for each seven days."
+   ],
+   "law123": [
+    "X0",
+    "not less than 24 hours"
+   ],
+   "law124": [
+    "R0",
+    "The minimum rest period to which a worker is entitled under paragraph (1) or (2) shall not include any part of a rest period to which the worker is entitled under regulation 10(1), except where this is justified by objective or technical reasons or reasons concerning the organization of work."
+   ],
+   "law125": [
+    "R1",
+    "more than six hours"
+   ],
+   "law126": [
+    "R1",
+    "not less than 20 minutes"
+   ],
+   "law127": [
+    "R1",
+    "four weeks' annual leave"
+   ],
+   "law128": [
+    "X0",
+    "four weeks' annual leave"
+   ],
+   "law129": [
+    "R0",
+    "eight"
+   ],
+   "law130": [
+    "R1",
+    "three months"
+   ],
+   "law131": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law132": [
+    "X0",
+    "An employee is entitled to ordinary maternity leave provided that she satisfies the conditions set out in paragraph (1)."
+   ],
+   "law133": [
+    "R1",
+    "an employee may carry out up to 10 days' work for her employer during her statutory maternity leave period without bringing her maternity leave to an end."
+   ],
+   "law134": [
+    "R1",
+    "An employee is entitled to eighteen weeks' leave in respect of any individual child."
+   ],
+   "law135": [
+    "X1",
+    "the beginning of the fourth week before the expected week of childbirth"
+   ],
+   "law136": [
+    "R1",
+    "not less than 8 weeks' notice of the date on which she intends to return."
+   ],
+   "law137": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law138": [
+    "R1",
+    "An employee does not have any right to a redundancy payment unless he has been continuously employed for a period of not less than two years ending with the relevant date."
+   ],
+   "law139": [
+    "R1",
+    "one and a half weeks' pay"
+   ],
+   "law140": [
+    "R1",
+    "not less than one week's notice."
+   ],
+   "law141": [
+    "R1",
+    "not less than one week's notice."
+   ],
+   "law142": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law143": [
+    "R1",
+    "An employee is entitled to be paid by his employer an amount in respect of that day if there is a diminution in the requirements of the employer's business for work of the kind which the employee is employed to do or any other occurrence affecting the normal working of the employer's business in rel"
+   ],
+   "law144": [
+    "R1",
+    "twenty"
+   ],
+   "law145": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law146": [
+    "-0",
+    "The documents do not answer the question."
+   ],
+   "law147": [
+    "R1",
+    "6 weeks"
+   ],
+   "law148": [
+    "R1",
+    "Time work includes hours when a worker is available, and required to be available, at or near a place of work for the purposes of working unless the worker is at home."
+   ],
+   "law149": [
+    "R1",
+    "Yes, because hours when a worker is travelling for the purpose of carrying out assignments to be carried out at different places are treated as hours of time work."
+   ],
+   "law150": [
+    "R1",
+    "A person who undertakes a higher education course or further education course, and before the course ends is required, as part of that course, to attend a period of work experience not exceeding one year, does not qualify for the national minimum wage as respects work done for the employer as part o"
+   ],
+   "law151": [
+    "R1",
+    "Work does not include any work done by a worker in relation to an employer's family business if the worker is a member of the employer's family, resides in the family home of the employer, and participates in the running of the family business."
+   ],
+   "law152": [
+    "R1",
+    "under 19 years of age"
+   ],
+   "law153": [
+    "R1",
+    "two weeks"
+   ],
+   "law154": [
+    "X1",
+    "22"
+   ],
+   "law155": [
+    "R1",
+    "more than £10,000"
+   ],
+   "law156": [
+    "R1",
+    "VAT shall be charged at the rate of 20 per cent."
+   ],
+   "law157": [
+    "R1",
+    "No liability to income tax arises in respect of the payment."
+   ],
+   "law158": [
+    "R1",
+    "£30,000"
+   ],
+   "law159": [
+    "R0",
+    "the employee's available exempt amount (see section 323B)"
+   ],
+   "law160": [
+    "R1",
+    "the payment shall be rounded up to the next whole number of pence."
+   ],
+   "law161": [
+    "R1",
+    "An application must be in writing, state whether the employee has previously made any such application to the employer and when, and be dated."
+   ],
+   "law162": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law163": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law164": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law165": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law166": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law167": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law168": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law169": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law170": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law171": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law172": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law173": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law174": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law175": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law176": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law177": [
+    "X0",
+    "dividend nil rate, dividend ordinary rate, dividend upper rate and dividend additional rate"
+   ],
+   "law178": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law179": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law180": [
+    "X0",
+    "The documents do not answer the question."
+   ],
+   "law181": [
+    "X0",
+    "on the last day of each pay period at the rate of 12.07% of the number of hours that they have worked during that pay period."
+   ],
+   "law182": [
+    "X0",
+    "£50"
+   ],
+   "law183": [
+    "X0",
+    "six years from the date on which they were made."
+   ],
+   "law184": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law185": [
+    "X0",
+    "a worker is a part-year worker, in relation to a leave year, if, under the terms of their contract, they are required to work only part of that year and there are periods within that year (during the term of the contract) of at least a week which they are not required to work and for which they are "
+   ],
+   "law186": [
+    "X0",
+    "An employee who has been continuously employed for a period of at least 26 weeks is entitled to make a flexible working application."
+   ],
+   "law187": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law188": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law189": [
+    "-1",
+    "The documents do not answer the question."
+   ],
+   "law190": [
+    "X0",
+    "Yes, under paragraph (6), a worker is entitled to carry forward any annual leave which is untaken in that leave year."
+   ]
+  }
+ ]
+}
