@@ -8,19 +8,24 @@ from dataclasses import replace
 from .data import FOREVER, Passage
 from .links import link
 
+Pair = tuple[Passage, Passage]
 
-def unmarked(
-    passages: list[Passage], document: dict[str, str], alike: float
-) -> list[tuple[Passage, Passage]]:
+
+def overlooked(passages: list[Passage]) -> list[Pair]:
     """Passages that count as valid although a later version of the same text is in the index."""
+    latest: dict[str, Passage] = {}
+    for p in sorted(passages, key=lambda p: p.start):
+        latest[p.chain] = p
+    return [(p, latest[p.chain]) for p in passages if p.end == FOREVER and latest[p.chain].start > p.start]
+
+
+def suspected(passages: list[Passage], document: dict[str, str], alike: float) -> list[Pair]:
+    """Valid passages with a later and very similar text in the same document: perhaps an unlinked version."""
     guessed = {p.id: p for p in link(passages, document, alike)}
-    by_start: dict[tuple[str, str], Passage] = {(p.chain, p.start): p for p in guessed.values()}
-    out = []
-    for p in passages:
-        g = guessed[p.id]
-        if p.end == FOREVER and g.end != FOREVER:
-            out.append((p, by_start[g.chain, g.end]))
-    return out
+    real = {p.id: p for p in passages}
+    by_start = {(p.chain, p.start): real[p.id] for p in guessed.values()}
+    pairs = [(p, by_start.get((guessed[p.id].chain, guessed[p.id].end))) for p in passages]
+    return [(p, later) for p, later in pairs if later and p.end == FOREVER and later.chain != p.chain]
 
 
 def age(day: str, today: str) -> int:
@@ -32,16 +37,32 @@ def report(
 ) -> tuple[str, bool]:
     valid = [p for p in passages if p.valid(today)]
     ages = sorted(age(p.start, today) for p in valid)
-    late = unmarked(passages, document, alike)
+    late, similar = overlooked(passages), suspected(passages, document, alike)
     lines = [
         f"{len(passages)} passages in the index on {today}",
         f"{sum(p.end != FOREVER and p.end <= today for p in passages):6} are replaced or no longer in force",
         f"{len(valid):6} are valid, half of them for more than {statistics.median(ages) / 365.25:.1f} years",
         f"{sum(a > old * 365.25 for a in ages):6} of these are older than {old} years, which is not wrong",
         f"{len(late):6} count as valid although the index holds a later version",
+        *listed(late),
+        f"{len(similar):6} have a later, very similar text in the same document: a new version?",
+        *listed(similar),
     ]
-    lines += [f"       {p.id}  <-  {newer.id}  {p.title}" for p, newer in late[:20]]
     return "\n".join(lines), not late
+
+
+def every(passages: list[Passage], today: str) -> str:
+    """One line per passage: age in years, id, and the version that replaced it."""
+    following = {(p.chain, p.start): p.id for p in passages}
+    lines = []
+    for p in sorted(passages, key=lambda p: p.start):
+        state = "valid" if p.valid(today) else following.get((p.chain, p.end)) or "no longer in force"
+        lines.append(f"{age(p.start, today) / 365.25:5.1f}  {p.id}  {state}")
+    return "\n".join(lines)
+
+
+def listed(pairs: list[Pair]) -> list[str]:
+    return [f"       {p.id}  ->  {later.id}  {p.title}" for p, later in pairs[:20]]
 
 
 def forget(passages: list[Passage], amount: int) -> list[Passage]:

@@ -60,6 +60,8 @@ def guard(args: argparse.Namespace) -> int:
     text, fine = watch.report(
         passages, {p.id: document(p) for p in passages}, args.alike, data.TODAY[args.set], args.old
     )
+    if args.list:
+        print(watch.every(passages, data.TODAY[args.set]) + "\n")
     print(text)
     return 0 if fine else 1
 
@@ -82,8 +84,10 @@ def main() -> None:
     c = commands.add_parser("guard", help="age of the index, and replaced passages that nobody marked")
     c.add_argument("--set", default="law", choices=["law", "hoh"])
     c.add_argument("--old", type=int, default=10, help="years")
-    c.add_argument("--alike", type=float, default=0.5, help="least share of common words of two versions")
+    c.add_argument("--alike", type=float, default=0.7, help="least share of common words of two versions")
     c.add_argument("--forget", type=int, default=0, help="remove the end date of so many replaced passages")
+
+    c.add_argument("--list", action="store_true", help="also show the age and the successor of every passage")
 
     c = commands.add_parser("measure", help="all arrangements on both sets, without a language model")
     c.add_argument("--sets", nargs="+", default=["law", "hoh"], choices=["law", "hoh"])

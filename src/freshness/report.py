@@ -1,6 +1,8 @@
 """Draw the chart and write the README tables from evals/results. `check` fails if they are out of date."""
 
 import json
+import re
+import statistics
 
 from rag_evalkit.metrics import interval, sign_flip
 
@@ -154,3 +156,122 @@ def draw(found: dict) -> None:
     CHART.parent.mkdir(exist_ok=True)
     figure.savefig(CHART, bbox_inches="tight", facecolor="white", metadata={"Date": None})
     plt.close(figure)
+
+
+def controls_table(found: dict) -> str:
+    rows = []
+    for name, title in SETS.items():
+        for a in ("newest", "recency", "as_of", "as_of_reranked"):
+            cells = []
+            for wanted in ("current", "dated"):
+                for arrangement in ("plain", a, f"{a}, dates shuffled"):
+                    codes = of_kind(found, name, arrangement, wanted)
+                    cells.append(percent(first(codes, "R"), len(codes)))
+            rows.append([title, NAMES[a], *cells])
+    head = ["", ""]
+    for wanted in ("today", "past day"):
+        head += [f"{wanted}: plain", f"{wanted}: with it", f"{wanted}: dates shuffled"]
+    return table(head, rows)
+
+
+def deleted_table(found: dict) -> str:
+    rows = []
+    for name, title in SETS.items():
+        for a, label in (
+            ("as_of", "All versions kept, version valid on the day"),
+            ("plain, old versions deleted", "Old versions deleted, plain search"),
+            ("as_of, old versions deleted", "Old versions deleted, version valid on the day"),
+        ):
+            cells = [of_kind(found, name, a, k) for k in ("current", "dated")]
+            rows.append([title, label, *(percent(first(c, "R"), len(c)) for c in cells)])
+    return table(["Right version first", "", "Questions about today", "Questions about a past day"], rows)
+
+
+def details_table(found: dict, extra: dict[str, str]) -> str:
+    rows = []
+    for name, title in SETS.items():
+        for a, label in extra.items():
+            cells = []
+            for wanted in LABELS:
+                codes = of_kind(found, name, a, wanted)
+                cells.append(percent(first(codes, "R"), len(codes)) if codes else "")
+            rows.append([title, label, *cells])
+    return table(["Right version first", "", *(f"Questions {label}" for label in LABELS.values())], rows)
+
+
+def cost_table(found: dict) -> str:
+    rows = []
+    for name, title in SETS.items():
+        s = found["search"]["sets"][name]
+        for a, label in NAMES.items():
+            extra = s["ms"][a]["p50"] - s["ms"]["plain"]["p50"]
+            rows.append(
+                [title, label, f"{s['ms'][a]['p50']:.1f}", f"{s['ms'][a]['p95']:.1f}", f"{extra:+.1f}"]
+            )
+    return table(["", "", "p50 ms", "p95 ms", "p50 compared with plain"], rows)
+
+
+def answers_table(found: dict) -> str:
+    """Three runs of a small model: mean, and the lowest and the highest run."""
+    kinds = {
+        "current": "Right, today",
+        "dated": "Right, past day",
+        "unchanged": "Right, unchanged rules",
+        "outdated": "Answer taken from an outdated version, today",
+        "not_in_force": "Declined, rule not in force",
+        "unanswerable": "Declined, other topic",
+    }
+    rows = []
+    for what, label in READERS.items():
+        row = [label]
+        for k in kinds:
+            shares = []
+            for run in found[f"read-{what}"]["runs"]:
+                codes = [
+                    c for q, (c, _) in run.items() if kind(found, q) == ("current" if k == "outdated" else k)
+                ]
+                hits = sum(c[0] == "O" and c[1] == "0" if k == "outdated" else c[1] == "1" for c in codes)
+                shares.append(100 * hits / len(codes))
+            row.append(f"{statistics.mean(shares):.0f}% ({min(shares):.0f}-{max(shares):.0f})")
+        rows.append(row)
+    return table(["", *kinds.values()], rows)
+
+
+def days_table(found: dict) -> str:
+    rows = []
+    for name, title in SETS.items():
+        s = found["days"]["sets"][name]
+        for wanted in LABELS:
+            of = [row for row in s["rows"].values() if row[0] == wanted]
+            if of:
+                rules, model = (sum(row[i] for row in of) for i in (3, 4))
+                rows.append([title, LABELS[wanted], f"{rules} of {len(of)}", f"{model} of {len(of)}"])
+    return table(["Question leads to the right version", "", "Rules", "Language model"], rows)
+
+
+BLOCKS = {}
+
+
+def render(text: str, found: dict) -> str:
+    for name, block in BLOCKS.items():
+        pattern = rf"(<!-- {name} -->\n).*?(\n<!-- /{name} -->)"
+        if len(re.findall(pattern, text, re.S)) != 1:
+            raise ValueError(f"the README needs one block {name!r}")
+        text = re.sub(pattern, lambda m, b=block: m[1] + b(found) + m[2], text, flags=re.S)
+    return text
+
+
+def write() -> int:
+    found = load()
+    README.write_text(render(README.read_text(encoding="utf-8"), found), encoding="utf-8")
+    draw(found)
+    return 0
+
+
+def check() -> int:
+    text = README.read_text(encoding="utf-8")
+    if render(text, load()) != text:
+        print("the README does not match evals/results: run `fresh report`")
+        return 1
+    print(f"{len(BLOCKS)} blocks of the README match evals/results")
+    return 0

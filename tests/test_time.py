@@ -65,7 +65,18 @@ def test_a_change_is_shown_only_if_it_touches_the_question():
 def test_the_guard_finds_a_replaced_passage_that_nobody_marked():
     documents = {p.id: "tea law" for p in [*WAGE, BREAK]}
     text, fine = guard.report([*WAGE, BREAK], documents, 0.5, TODAY, 5)
-    assert fine and "     2 are valid" in text
-    forgotten = Passage(WAGE[0].id, "wage", "Tea", WAGE[0].text, WAGE[0].start)
-    text, fine = guard.report([forgotten, WAGE[1], BREAK], documents, 0.5, TODAY, 5)
-    assert not fine and "wage@2024-04-01  <-  wage@2025-04-01" in text
+    assert fine and "     2 are valid" in text and "->" not in text
+    text, fine = guard.report(guard.forget([*WAGE, BREAK], 1), documents, 0.5, TODAY, 5)
+    assert not fine and "wage@2024-04-01  ->  wage@2025-04-01" in text
+
+
+def test_the_guard_suspects_a_similar_text_without_a_link():
+    loose = [passage(str(i), p.start, p.text) for i, p in enumerate([*WAGE, BREAK])]
+    text, fine = guard.report(loose, {p.id: "tea law" for p in loose}, 0.5, TODAY, 5)
+    assert fine and "0@2024-04-01  ->  1@2025-04-01" in text and "     1 have a later" in text
+
+
+def test_the_list_names_the_successor():
+    lines = guard.every([*WAGE, BREAK], TODAY).splitlines()
+    assert lines[0].endswith("break@2020-01-01  valid") and lines[0].startswith("  7.0")
+    assert lines[1].endswith("wage@2024-04-01  wage@2025-04-01")
