@@ -110,18 +110,29 @@ Social Security Contributions and Benefits Act 1992, section 157: Rates of payme
 
 By default Qdrant runs inside the program. Set `QDRANT_URL` to use a server.
 
-### Bring your own model
+## Bring your own model
 
-No language model is needed: without one, the program shows the passage itself. To get a sentence instead, install
-`uv sync --extra llm`, copy `.env.example` to `.env`, and add `--model` to `fresh ask`.
+No language model is needed: without one, the program shows the passage itself. To get a sentence instead, run
+`uv sync --extra llm`, copy `.env.example` to `.env`, and add `--model` to `fresh ask`. Three ways to fill in `.env`:
 
-| `LLM_PROVIDER` | Uses | Needs |
-|---|---|---|
-| `ollama` (default) | A model on your own computer | [Ollama](https://ollama.com), and `LLM_MODEL` if it is not `qwen3.5:4b` |
-| `openai` | OpenAI, or any server with the same interface | `LLM_MODEL`, `OPENAI_API_KEY`, and `OPENAI_BASE_URL` for another server |
-| `anthropic` | Anthropic | `ANTHROPIC_API_KEY`, and `LLM_MODEL` for a different model |
+```bash
+# 1. Default: a free model on your own computer, through Ollama. No key.
+LLM_PROVIDER=ollama
+LLM_MODEL=qwen3.5:4b
 
-Tests run every path against a fake server. Only the local model was measured.
+# 2. OpenAI, or any service or local server with the same interface
+LLM_PROVIDER=openai
+LLM_MODEL=the-model-id-of-your-service
+OPENAI_BASE_URL=https://your-service.example/v1   # leave empty for OpenAI itself
+OPENAI_API_KEY=your-key
+
+# 3. Anthropic. An empty LLM_MODEL takes the default of the code.
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your-key
+```
+
+The answers in this file were measured with `qwen3.5:4b`. To measure another model on the same questions, run
+`uv run fresh read --what as_of`. Tests run every path against a fake server, but no other model was measured.
 
 ## How it works
 
