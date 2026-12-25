@@ -20,7 +20,11 @@ fresh = "freshness.cli:main"
 Repository = "https://github.com/ozeripek84/Knowledge-Freshness-RAG"
 
 [dependency-groups]
-dev = ["pytest>=9", "ruff>=0.17"]
+dev = [
+    "pytest>=9",
+    "rag-evalkit",
+    "ruff>=0.17",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -37,3 +41,6 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+rag-evalkit = { git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG", rev = "76f6a22934ea0b5772eb49ab0e44f1f05ab6594a" }

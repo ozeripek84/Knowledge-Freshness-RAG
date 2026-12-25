@@ -505,6 +505,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
+    { name = "rag-evalkit" },
     { name = "ruff" },
 ]
 
@@ -520,6 +521,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=9" },
+    { name = "rag-evalkit", git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG?rev=76f6a22934ea0b5772eb49ab0e44f1f05ab6594a" },
     { name = "ruff", specifier = ">=0.17" },
 ]
 
@@ -1356,6 +1358,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/79/8b/76c7d325e11d97cb8
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ef/33/d8df6a2b214ffbe4138db9a1efe3248f67dc3c671f82308bea1582ecbbb7/qdrant_client-1.15.1-py3-none-any.whl", hash = "sha256:2b975099b378382f6ca1cfb43f0d59e541be6e16a5892f282a4b8de7eff5cb63", size = 337331, upload-time = "2025-07-31T19:35:17.539Z" },
 ]
+
+[[package]]
+name = "rag-evalkit"
+version = "0.1.0"
+source = { git = "https://github.com/ozeripek84/Evaluation-Dashboard-RAG?rev=76f6a22934ea0b5772eb49ab0e44f1f05ab6594a#76f6a22934ea0b5772eb49ab0e44f1f05ab6594a" }
 
 [[package]]
 name = "requests"

@@ -108,7 +108,8 @@ def words(element: ET.Element) -> str:
         parts.append(e.tail or "")
 
     walk(element)
-    return re.sub(r"\s+", " ", "".join(parts)).strip()
+    text = re.sub(r"(\. ?){4,}", " (repealed) ", "".join(parts))  # the archive prints a row of dots
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def provisions(root: ET.Element) -> list[dict]:
@@ -131,3 +132,43 @@ def provisions(root: ET.Element) -> list[dict]:
 
     walk(root, None, "")
     return found
+
+
+def versions(folder: Path) -> list[dict]:
+    """All provisions with every wording since FIRST and the days between which it was in force."""
+    seen: dict[str, dict] = {}
+    for unit in UNITS:
+        dates = version_dates(fetch(unit, folder)) or [TODAY]
+        pages = [(d, provisions(fetch(f"{unit}/{d}", folder))) for d in dates]
+        for date, page in pages:
+            present = {p["path"] for p in page}
+            for path, entry in seen.items():
+                if path.startswith(unit + "/") and path not in present:
+                    entry["ends"] = min(entry.get("ends", date), date)
+            for p in page:
+                entry = seen.setdefault(p["path"], {"law": p["law"], "wordings": []})
+                entry["heading"] = p["heading"] or entry.get("heading", "")
+                before = entry["wordings"][-1] if entry["wordings"] else ("", "", "")
+                if before[1] != p["text"]:
+                    # A few changes carry the date of the change before them: then the page date counts.
+                    start = p["start"] if (p["start"] or "") > before[0] else date
+                    entry["wordings"].append((start, p["text"], p["heading"]))
+    out = []
+    for path, entry in seen.items():
+        starts = [w[0] for w in entry["wordings"]]
+        assert starts == sorted(set(starts)), f"{path}: versions out of order {starts}"
+        for (start, text, heading), end in zip(
+            entry["wordings"], [*starts[1:], entry.get("ends")], strict=True
+        ):
+            if len(re.sub(r"\(repealed\)|[\W\d]", "", text)) > 20:  # nothing is left of a repealed provision
+                out.append(
+                    {
+                        "path": path,
+                        "law": entry["law"],
+                        "heading": heading,
+                        "from": start,
+                        "to": end,
+                        "text": text,
+                    }
+                )
+    return out
