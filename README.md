@@ -21,6 +21,8 @@ flowchart LR
 
 ## Results
 
+**The model is small, on purpose.** The answers were written by `qwen3.5:4b`, a small free model that runs on an ordinary computer, so the method carries the gain: the same model goes from 24% right to 78% when the search gives it the version that was valid on the day. I expect a stronger model to do better, but that was not measured. It would not repair a search that hands it only outdated versions.
+
 Five ways to search. All get the same passages, the same small models and show 5 passages. "First" is the passage at
 the top of the list. The brackets are 95% intervals. The p-values below come from exact paired tests and are not
 corrected for the number of comparisons.
