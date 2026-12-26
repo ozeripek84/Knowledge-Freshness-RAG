@@ -3,6 +3,19 @@
 Documents change, but their old versions often stay in the search index. A system that answers from them is wrong
 and sounds sure. This project measures how often that happens, which fix helps, and what each fix breaks.
 
+## Purpose
+
+**The problem.** A rule changes, the old text stays in the search index, and the assistant answers from it: well written,
+with a source, and wrong. **The data:** UK payroll law with all its versions since 2015, and Wikipedia sentences that
+changed in 2024. **The method:** search the same passages in five ways, and count for questions about today, about a past
+day and about rules that never changed which version comes first. **What it is for:** to choose a fix with its price in
+view, because the simple ones repair today and break the past.
+
+**[Walkthrough notebook](walkthrough.ipynb)**: the project as a lesson, step by step: the failure rebuilt with six invented
+sentences, the measures by hand, what each of the five ways repairs and breaks, paired tests, and how to show a
+contradiction instead of hiding it. It reads the stored records and needs no language model. Run from top to bottom on
+GitHub Actions. To open it yourself: `uv run --group notebook --with jupyterlab jupyter lab walkthrough.ipynb`.
+
 <!-- headline -->
 **In short:** for questions about today, a plain hybrid search put an outdated version first in 54% of 37 questions about UK payroll law and in 52% of 1,000 about Wikipedia sentences. With a filter on the day that the question is about, it was 0% in both. Keeping only the newest version does that too, but then questions about a past day find the right version in 2% and 0% instead of 67% and 94%. A small language model that reads the passages gave the right answer about today's law in 24% of the cases with plain search and in 78% with the filter.
 <!-- /headline -->

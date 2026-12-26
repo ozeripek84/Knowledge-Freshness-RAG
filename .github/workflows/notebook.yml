@@ -1,0 +1,30 @@
+# Runs walkthrough.ipynb from top to bottom and turns red when a cell fails. The executed copy is offered as an artifact.
+# It reads the stored records: no language model, no download.
+name: notebook
+
+on:
+  push:
+    paths: ["walkthrough.ipynb", "src/**", "uv.lock", ".github/workflows/notebook.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - run: uv sync --locked --group notebook
+      - run: uv run --locked --group notebook jupyter nbconvert --to notebook --execute walkthrough.ipynb --output done.ipynb
+      - name: The executed copy stays under 1.5 MB
+        run: test "$(stat -c %s done.ipynb)" -lt 1500000
+      - uses: actions/upload-artifact@v7
+        with:
+          name: walkthrough
+          path: done.ipynb
+          retention-days: 3
